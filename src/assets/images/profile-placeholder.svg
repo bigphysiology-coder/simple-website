@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-labelledby="title desc">
+  <title id="title">Editorial placeholder portrait</title>
+  <desc id="desc">A stylised, faceless portrait of an academic in a navy suit with a gold tie, set against a navy arch.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7F2E9"/>
+      <stop offset="1" stop-color="#E7EDF4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+      <stop offset="0" stop-color="#2B4F7C" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#142B4A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#21436E"/>
+      <stop offset="1" stop-color="#17314F"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#DDB08C"/>
+      <stop offset="0.62" stop-color="#D6A682"/>
+      <stop offset="1" stop-color="#C4926F"/>
+    </linearGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#142B4A"/>
+    </pattern>
+  </defs>
+
+  <!-- Paper background -->
+  <rect width="800" height="1000" fill="url(#bg)"/>
+
+  <!-- Decorative geometry -->
+  <g fill="none" stroke="#C5A15A">
+    <circle cx="666" cy="170" r="112" stroke-opacity="0.5" stroke-width="1.6"/>
+    <circle cx="666" cy="170" r="142" stroke-opacity="0.28" stroke-width="1.4"/>
+    <path d="M40 700c0-42 34-76 76-76" stroke-opacity="0.55" stroke-width="1.6"/>
+    <path d="M40 748c0-67 54-121 121-121" stroke-opacity="0.3" stroke-width="1.4"/>
+  </g>
+  <rect x="42" y="58" width="94" height="72" fill="url(#dots)" opacity="0.22"/>
+  <rect x="680" y="826" width="70" height="106" fill="url(#dots)" opacity="0.18"/>
+
+  <!-- Navy arch -->
+  <path d="M118 1000V432C118 266 244 136 400 136s282 130 282 296v568Z" fill="#142B4A"/>
+  <path d="M148 1000V432c0-146 110-262 252-262s252 116 252 262v568" fill="none" stroke="#C5A15A" stroke-opacity="0.5" stroke-width="1.8"/>
+  <circle cx="400" cy="436" r="292" fill="url(#glow)"/>
+
+  <!-- Subtle gold horizon lines -->
+  <g stroke="#C5A15A" stroke-opacity="0.32" stroke-width="1.2">
+    <line x1="186" y1="552" x2="244" y2="552"/>
+    <line x1="556" y1="552" x2="614" y2="552"/>
+    <circle cx="164" cy="552" r="3" fill="#C5A15A" stroke="none"/>
+    <circle cx="636" cy="552" r="3" fill="#C5A15A" stroke="none"/>
+  </g>
+
+  <!-- Figure: shoulders and suit -->
+  <path d="M128 1000c16-154 104-252 214-278h116c110 26 198 124 214 278Z" fill="url(#suit)"/>
+  <path d="M128 1000c16-154 104-252 214-278l-24 278Z" fill="#0F2440" opacity="0.35"/>
+
+  <!-- Shirt -->
+  <path d="M336 706h128l-64 190Z" fill="#F7F2E9"/>
+  <path d="M400 896 464 706h-30l-34 176-34-176h-30Z" fill="#E9E2D5"/>
+
+  <!-- Neck -->
+  <path d="M356 548h88v128c0 26-19 44-44 44s-44-18-44-44Z" fill="#C89672"/>
+  <path d="M356 600c26 16 60 18 88 6v70c0 26-19 44-44 44s-44-18-44-44Z" fill="#BC8A67" opacity="0.55"/>
+
+  <!-- Shirt collar -->
+  <path d="M350 692 400 724 370 770 334 708Z" fill="#FCF9F3"/>
+  <path d="M450 692 400 724 430 770 466 708Z" fill="#EFE8DB"/>
+
+  <!-- Tie -->
+  <path d="M385 714h30l5 24-20 102-20-102Z" fill="#C5A15A"/>
+  <path d="M385 714h15l-8 126-12-102Z" fill="#B08B46" opacity="0.6"/>
+  <path d="M383 704h34l-4 20h-26Z" fill="#D5B573"/>
+
+  <!-- Lapels -->
+  <path d="M336 706 400 878l-44 28-68-166c22-16 46-28 68-34Z" fill="#16304F"/>
+  <path d="M464 706 400 878l44 28 68-166c-22-16-46-28-68-34Z" fill="#193656"/>
+  <path d="M400 878 356 906" fill="none" stroke="#31527D" stroke-opacity="0.55" stroke-width="1.6"/>
+  <path d="M400 878 444 906" fill="none" stroke="#31527D" stroke-opacity="0.55" stroke-width="1.6"/>
+
+  <!-- Pocket square -->
+  <path d="M546 860c14-6 30-8 46-6l4 14c-16-2-32 0-46 6Z" fill="#C5A15A"/>
+  <path d="M538 876c22-8 46-10 70-5" fill="none" stroke="#0F2440" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Head -->
+  <ellipse cx="292" cy="454" rx="17" ry="29" fill="#C99773"/>
+  <ellipse cx="508" cy="454" rx="17" ry="29" fill="#C08E6B"/>
+  <path d="M400 300c66 0 108 52 108 132 0 78-34 146-108 168-74-22-108-90-108-168 0-80 42-132 108-132Z" fill="url(#skin)"/>
+  <path d="M508 432c0 78-34 146-108 168 50-34 70-96 68-168Z" fill="#B98765" opacity="0.38"/>
+  <path d="M366 566c20 12 48 12 68 0" fill="none" stroke="#B58260" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Hair -->
+  <path d="M292 440c-12-92 26-168 113-172 84-4 128 62 105 172-7-42-22-78-52-92-42 24-104 18-134-8-18 24-28 58-32 100Z" fill="#272C35"/>
+  <path d="M354 296c40-16 96-10 128 26" fill="none" stroke="#3C4452" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Soft frame -->
+  <rect x="28" y="28" width="744" height="944" rx="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Academic colloquium illustration</title>
+  <desc id="desc">Editorial illustration of four participants in conversation around a table with speech bubbles above them.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6F1E7"/>
+      <stop offset="1" stop-color="#E7EDF4"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#bg)"/>
+  <path d="M118 420V212c0-112 90-202 202-202s202 90 202 202v208Z" fill="#142B4A"/>
+  <path d="M142 420V214c0-98 80-178 178-178s178 80 178 178v206" fill="none" stroke="#C5A15A" stroke-opacity="0.45" stroke-width="1.8"/>
+  <g fill="none" stroke="#C5A15A" stroke-opacity="0.55">
+    <circle cx="70" cy="98" r="42" stroke-width="1.5"/>
+    <circle cx="70" cy="98" r="66" stroke-width="1.2" stroke-opacity="0.3"/>
+  </g>
+  <g fill="#142B4A" opacity="0.16">
+    <circle cx="64" cy="292" r="2"/><circle cx="84" cy="292" r="2"/><circle cx="104" cy="292" r="2"/>
+    <circle cx="64" cy="312" r="2"/><circle cx="84" cy="312" r="2"/><circle cx="104" cy="312" r="2"/>
+    <circle cx="64" cy="332" r="2"/><circle cx="84" cy="332" r="2"/><circle cx="104" cy="332" r="2"/>
+  </g>
+
+  <!-- speech bubbles -->
+  <g>
+    <rect x="270" y="78" width="106" height="52" rx="16" fill="#FBF7EF"/>
+    <path d="M300 130l-6 16 20-16Z" fill="#FBF7EF"/>
+    <line x1="292" y1="98" x2="354" y2="98" stroke="#142B4A" stroke-opacity="0.4" stroke-width="4" stroke-linecap="round"/>
+    <line x1="292" y1="112" x2="336" y2="112" stroke="#142B4A" stroke-opacity="0.25" stroke-width="4" stroke-linecap="round"/>
+    <rect x="356" y="182" width="96" height="48" rx="16" fill="#C5A15A"/>
+    <path d="M414 230l8 15 6-15Z" fill="#C5A15A"/>
+    <line x1="376" y1="200" x2="432" y2="200" stroke="#142B4A" stroke-opacity="0.65" stroke-width="4" stroke-linecap="round"/>
+    <line x1="376" y1="214" x2="412" y2="214" stroke="#142B4A" stroke-opacity="0.4" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- table -->
+  <ellipse cx="320" cy="362" rx="214" ry="46" fill="#0D1F37"/>
+  <ellipse cx="320" cy="350" rx="214" ry="44" fill="#234873"/>
+  <ellipse cx="320" cy="345" rx="178" ry="30" fill="#2C5584"/>
+
+  <!-- participants: left -->
+  <g>
+    <circle cx="156" cy="270" r="22" fill="#D6A682"/>
+    <path d="M136 268c-2-20 10-34 26-34 14 0 24 10 22 28-8-6-18-8-28-2-6 2-12 6-20 8Z" fill="#272C35"/>
+    <path d="M110 372c4-48 20-78 46-78s42 30 46 78Z" fill="#2D5A8C"/>
+  </g>
+  <!-- participant: center-left -->
+  <g>
+    <circle cx="260" cy="254" r="23" fill="#C89570"/>
+    <path d="M238 252c-2-22 12-36 28-36 16 0 26 12 22 34-6-12-16-16-28-14-8 2-14 8-22 16Z" fill="#3A2D28"/>
+    <path d="M212 366c4-50 22-82 48-82s44 32 48 82Z" fill="#EFE6D4"/>
+  </g>
+  <!-- participant: center-right -->
+  <g>
+    <circle cx="392" cy="258" r="22" fill="#DDB08C"/>
+    <path d="M370 254c-2-22 12-36 28-36 16 0 26 12 22 32-8-8-18-10-28-6-8 4-14 8-22 10Z" fill="#272C35"/>
+    <path d="M348 368c4-48 20-78 44-78s40 30 44 78Z" fill="#C5A15A"/>
+  </g>
+  <!-- participant: right -->
+  <g>
+    <circle cx="494" cy="274" r="21" fill="#C89570"/>
+    <path d="M474 270c0-20 12-34 28-32 14 2 22 12 20 30-6-8-16-12-28-8-8 2-12 6-20 10Z" fill="#272C35"/>
+    <path d="M450 374c4-46 18-74 44-74s40 28 44 74Z" fill="#2D5A8C"/>
+  </g>
+
+  <!-- laptop / papers on table -->
+  <g>
+    <rect x="286" y="320" width="68" height="42" rx="5" fill="#0D1F37"/>
+    <rect x="294" y="326" width="52" height="28" rx="3" fill="#DCE7F3"/>
+    <rect x="270" y="360" width="100" height="8" rx="4" fill="#0D1F37"/>
+    <rect x="180" y="340" width="58" height="8" rx="4" fill="#FBF7EF" opacity="0.85"/>
+    <rect x="188" y="352" width="48" height="7" rx="3.5" fill="#FBF7EF" opacity="0.55"/>
+    <circle cx="404" cy="350" r="9" fill="#FBF7EF"/>
+    <rect x="410" y="340" width="24" height="20" rx="4" fill="#C5A15A"/>
+  </g>
+
+  <rect x="24" y="24" width="592" height="372" rx="10" fill="none" stroke="#142B4A" stroke-opacity="0.12" stroke-width="1.5"/>
+</svg>
