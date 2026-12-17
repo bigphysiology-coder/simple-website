@@ -1,0 +1,14 @@
+{
+  "category": "Books and Book Chapters",
+  "title": "[Sample Book Chapter Title — Replace With Your Chapter]",
+  "authors": "[Author One], [Co-author Two]",
+  "year": 2024,
+  "venue": "[Edited Volume Title], [Publisher], pp. XX–XX",
+  "abstract": "Sample placeholder description. Replace this text with a brief overview of the chapter and the volume it appears in.",
+  "keywords": [
+    "sample",
+    "book chapter",
+    "placeholder"
+  ],
+  "isSample": true
+}

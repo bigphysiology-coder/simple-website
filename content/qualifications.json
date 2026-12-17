@@ -1,0 +1,68 @@
+{
+  "eyebrow": "Qualifications & Certifications",
+  "title": "Education, certifications & professional training",
+  "description": "A record of academic qualifications, professional certifications, and continuing professional development.",
+  "educationLabel": "Education",
+  "certificationsLabel": "Professional Certifications",
+  "trainingLabel": "Training & Workshops",
+  "education": [
+    {
+      "degree": "Doctor of Philosophy (PhD)",
+      "field": "[Field of Study]",
+      "institution": "[University Name]",
+      "location": "[City, Country]",
+      "year": "[Year]",
+      "details": "[Thesis title, research focus, or academic honours.]",
+      "icon": "GraduationCap"
+    },
+    {
+      "degree": "Master's Degree",
+      "field": "[Field of Study]",
+      "institution": "[University Name]",
+      "location": "[City, Country]",
+      "year": "[Year]",
+      "details": "[Dissertation title, specialisation, or distinction.]",
+      "icon": "BookMarked"
+    },
+    {
+      "degree": "Bachelor's Degree",
+      "field": "[Field of Study]",
+      "institution": "[University Name]",
+      "location": "[City, Country]",
+      "year": "[Year]",
+      "details": "[Major subjects, thesis, or academic honours.]",
+      "icon": "ScrollText"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "[Professional Certification or Fellowship]",
+      "issuer": "[Issuing Organisation]",
+      "year": "[Year]",
+      "details": "[Credential ID or brief note.]"
+    },
+    {
+      "name": "[Teaching or Research Certification]",
+      "issuer": "[Issuing Organisation]",
+      "year": "[Year]",
+      "details": "[Credential ID or brief note.]"
+    }
+  ],
+  "training": [
+    {
+      "name": "[Workshop or Training Programme]",
+      "provider": "[Provider or Institution]",
+      "year": "[Year]"
+    },
+    {
+      "name": "[Research Methods or Professional Development Course]",
+      "provider": "[Provider or Institution]",
+      "year": "[Year]"
+    },
+    {
+      "name": "[Academic Leadership or Pedagogy Training]",
+      "provider": "[Provider or Institution]",
+      "year": "[Year]"
+    }
+  ]
+}

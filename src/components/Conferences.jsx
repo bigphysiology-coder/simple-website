@@ -32,7 +32,7 @@ export default function Conferences() {
                   {event.image ? (
                     <img
                       src={event.image}
-                      alt={event.imageAlt}
+                      alt={event.imageAlt || event.title}
                       width="640"
                       height="420"
                       loading="lazy"

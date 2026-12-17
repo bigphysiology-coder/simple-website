@@ -1,0 +1,61 @@
+{
+  "eyebrow": "Conferences & Activities",
+  "title": "Conferences, seminars & professional activities",
+  "description": "A record of academic events, invited talks, workshops, and professional memberships.",
+  "events": [
+    {
+      "type": "Conference",
+      "title": "[Conference Paper or Presentation Title]",
+      "event": "[Conference Name]",
+      "role": "Presenter",
+      "location": "[City, Country]",
+      "date": "[Month Year]",
+      "description": "[One sentence about the paper, panel, or session.]",
+      "image": "/uploads/event-lecture.svg",
+      "imageAlt": "Editable placeholder illustration of a lecture theatre",
+      "icon": "Presentation"
+    },
+    {
+      "type": "Guest Lecture",
+      "title": "[Guest Lecture or Seminar Title]",
+      "event": "[Host Department or Institution]",
+      "role": "Invited Speaker",
+      "location": "[City, Country]",
+      "date": "[Month Year]",
+      "description": "[One sentence about the lecture and its audience.]",
+      "image": "/uploads/event-colloquium.svg",
+      "imageAlt": "Editable placeholder illustration of an academic discussion around a table",
+      "icon": "MessagesSquare"
+    },
+    {
+      "type": "Workshop",
+      "title": "[Workshop or Seminar Title]",
+      "event": "[Event or Organising Body]",
+      "role": "Facilitator / Participant",
+      "location": "[City, Country]",
+      "date": "[Month Year]",
+      "description": "[One sentence about the workshop topic and your contribution.]",
+      "image": "",
+      "imageAlt": "",
+      "icon": "Presentation"
+    }
+  ],
+  "membershipsLabel": "Professional Memberships",
+  "memberships": [
+    {
+      "name": "[Professional Association or Learned Society]",
+      "role": "[Member / Committee Role]",
+      "since": "[Year]"
+    },
+    {
+      "name": "[Research Network or Editorial Board]",
+      "role": "[Member / Reviewer Role]",
+      "since": "[Year]"
+    },
+    {
+      "name": "[Teaching or Subject Association]",
+      "role": "[Member / Office Held]",
+      "since": "[Year]"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "category": "Journal Articles",
+  "title": "[Sample Journal Article Title — Replace With Your Publication]",
+  "authors": "[Author One], [Co-author Two]",
+  "year": 2025,
+  "venue": "[Journal Name], Vol. XX, Issue X, pp. XX–XX",
+  "abstract": "Sample placeholder abstract. Replace this text with the abstract or a concise summary of your published article.",
+  "keywords": [
+    "sample",
+    "journal article",
+    "placeholder"
+  ],
+  "isSample": true
+}

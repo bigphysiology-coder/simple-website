@@ -1,0 +1,60 @@
+{
+  "eyebrow": "Research",
+  "title": "Research interests & current inquiry",
+  "description": "My research examines [broad field] through [methodological or thematic lens], with attention to [practical or theoretical significance].",
+  "areasLabel": "Primary Research Areas",
+  "areas": [
+    {
+      "title": "[Research Area 01]",
+      "description": "[Briefly describe one of your primary research areas and the questions that guide it.]",
+      "icon": "Sparkles"
+    },
+    {
+      "title": "[Research Area 02]",
+      "description": "[Briefly describe one of your primary research areas and the questions that guide it.]",
+      "icon": "Compass"
+    },
+    {
+      "title": "[Research Area 03]",
+      "description": "[Briefly describe one of your primary research areas and the questions that guide it.]",
+      "icon": "Target"
+    },
+    {
+      "title": "[Research Area 04]",
+      "description": "[Briefly describe one of your primary research areas and the questions that guide it.]",
+      "icon": "Shapes"
+    }
+  ],
+  "projectsLabel": "Current Research Projects",
+  "projects": [
+    {
+      "title": "[Current Research Project Title]",
+      "status": "In progress",
+      "period": "[Start Year] – Present",
+      "description": "[Summarise the research question, approach, and intended contribution of this project.]"
+    },
+    {
+      "title": "[Second Research Project Title]",
+      "status": "Ongoing",
+      "period": "[Start Year] – Present",
+      "description": "[Summarise the research question, approach, and intended contribution of this project.]"
+    },
+    {
+      "title": "[Planned or Emerging Project Title]",
+      "status": "Planned",
+      "period": "[Start Year]",
+      "description": "[Outline the early idea, partnership, or funding application connected to this project.]"
+    }
+  ],
+  "objectivesLabel": "Research Objectives",
+  "objectives": [
+    "[Research objective 01]",
+    "[Research objective 02]",
+    "[Research objective 03]"
+  ],
+  "collaboration": {
+    "title": "Collaboration Interests",
+    "text": "[Describe the disciplines, institutions, or project types you would like to collaborate on.]",
+    "cta": "Discuss a collaboration"
+  }
+}

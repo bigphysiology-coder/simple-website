@@ -1,0 +1,1105 @@
+# ============================================================================
+# Sveltia CMS configuration — academic portfolio
+# ----------------------------------------------------------------------------
+# • Admin panel: /admin/ (public/admin/index.html loads Sveltia CMS 5.10.0)
+# • Content: JSON files in /content — media uploads go to /public/uploads
+# • Backend: GitHub (repo below). public/admin/index.html injects the backend
+#   `base_url` (https://<your-domain>/api) at runtime, so OAuth works on any
+#   Vercel deployment or preview URL without editing this file.
+# • Setup steps (GitHub OAuth App + Vercel environment variables) are in
+#   README.md → "CMS setup".
+# ============================================================================
+
+backend:
+  name: github
+  repo: bigphysiology-coder/simple-website
+  branch: main
+  # Vercel Functions live under /api: /api/auth (start + token refresh) and
+  # /api/callback (OAuth redirect). `base_url` is provided at runtime by
+  # public/admin/index.html.
+  auth_endpoint: auth
+  # Public repository → least-privilege token scope. Sveltia requests
+  # "public_repo,user". Switch to `repo` only if the repository becomes private.
+  auth_scope: public_repo
+  commit_messages:
+    create: 'Create {{collection}} “{{slug}}”'
+    update: 'Update {{collection}} “{{slug}}”'
+    delete: 'Delete {{collection}} “{{slug}}”'
+    uploadMedia: 'Upload “{{path}}”'
+    deleteMedia: 'Delete “{{path}}”'
+
+# Uploaded media is committed to public/uploads and referenced as /uploads/…
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: publications
+    label: Publications
+    label_singular: Publication
+    icon: article
+    folder: content/publications
+    extension: json
+    format: json
+    # Each publication is one JSON file; its filename is the entry id/slug.
+    summary: '{{fields.title}} · {{fields.year}}'
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        hint: Use the exact published title of the article, chapter, paper, or report.
+      - name: category
+        label: Category
+        widget: select
+        default: Journal Articles
+        options:
+          - Journal Articles
+          - Conference Papers
+          - Books and Book Chapters
+          - Research Reports
+        hint: Controls the badge colour and the filter buttons in the Publications section.
+      - name: authors
+        label: Authors
+        widget: string
+        hint: List authors in publication order, separated by commas.
+      - name: year
+        label: Year
+        widget: number
+        value_type: int
+        min: 1900
+        max: 2100
+        hint: Four-digit publication year. Entries are sorted by year (newest first by default).
+      - name: venue
+        label: Venue or publication details
+        widget: string
+        hint: Journal name, proceedings, publisher, or commissioning body — plus volume, issue, pages, or report number.
+      - name: doi
+        label: DOI (optional)
+        widget: string
+        required: false
+        hint: Without the https://doi.org/ prefix, e.g. 10.1000/xyz123. Used to build a link when no URL is set.
+      - name: url
+        label: External link URL (optional)
+        widget: string
+        type: url
+        required: false
+        hint: Full https:// link to the publisher page. Overrides the DOI link when both are filled.
+      - name: pdf
+        label: PDF upload (optional)
+        widget: file
+        required: false
+        hint: Upload an open-access PDF (stored in /uploads/). Leave empty if there is no PDF to share.
+      - name: abstract
+        label: Abstract or summary
+        widget: text
+        required: false
+        hint: A short summary shown on the publication card. Also searchable.
+      - name: keywords
+        label: Keywords
+        widget: list
+        required: false
+        hint: One keyword per list item. Keywords are searchable and help visitors find the work.
+      - name: isSample
+        label: Mark as sample placeholder
+        widget: boolean
+        required: false
+        default: false
+        hint: Turn on only for clearly-labelled layout samples. Sample entries show a visible “Sample placeholder” badge and notice banner — never mark real publications as samples.
+
+singletons:
+  # --------------------------------------------------------------------------
+  # 1. Site identity, contact details, CV, images, navigation, footer, SEO
+  # --------------------------------------------------------------------------
+  - name: site
+    label: Site Settings & SEO
+    file: content/site.json
+    icon: settings
+    fields:
+      - name: site
+        label: Identity, Contact & Images
+        widget: object
+        fields:
+          - name: initials
+            label: Monogram initials
+            widget: string
+            pattern:
+              - '^\S{1,4}$'
+              - Use 1–4 characters with no spaces, e.g. FN.
+            hint: Shown in the navbar, hero, and footer logo badge.
+          - name: name
+            label: Full name
+            widget: string
+            hint: Your full academic name as it should appear across the site.
+          - name: academicTitle
+            label: Academic title / tagline
+            widget: string
+            hint: Shown under your name in the navbar, hero, and footer. Separate roles with |.
+          - name: department
+            label: Department
+            widget: string
+            hint: e.g. Department of Physiology. Shown in the hero, contact details, and footer.
+          - name: university
+            label: University / institution
+            widget: string
+          - name: location
+            label: Location
+            widget: string
+            hint: City and country shown in contact details, e.g. Ibadan, Nigeria.
+          - name: email
+            label: Email address
+            widget: string
+            type: email
+            hint: Used for the mailto links and the contact section. Use a real, monitored address before publishing.
+          - name: phone
+            label: Phone number
+            widget: string
+            hint: Include the international dialling code, e.g. +234 800 000 0000.
+          - name: address
+            label: Postal address
+            widget: string
+            hint: Office or departmental address shown in the contact section.
+          - name: cvFile
+            label: CV PDF file
+            widget: file
+            hint: Upload your real academic CV PDF here (stored in /uploads/). The Download CV buttons serve this file.
+          - name: cvFileName
+            label: CV download filename
+            widget: string
+            hint: The filename visitors receive when they download the CV, e.g. Full-Name-Academic-CV.pdf.
+          - name: profileImage
+            label: Hero portrait
+            widget: image
+            hint: Shown in the hero. Upload a real portrait to replace the illustrated placeholder.
+          - name: profileImageAlt
+            label: Hero portrait alt text
+            widget: string
+            hint: Describe the portrait for screen readers. Required whenever a portrait is set.
+          - name: profileImageIsPlaceholder
+            label: Portrait is still a placeholder
+            widget: boolean
+            required: false
+            default: false
+            hint: While on, the hero labels the image as a placeholder. Turn off after uploading a real portrait so the real badge shows.
+          - name: aboutImage
+            label: About visual
+            widget: image
+            hint: Shown beside the About text. Replace with a real photo, lab image, or graphic when available.
+          - name: aboutImageAlt
+            label: About visual alt text
+            widget: string
+            hint: Describe the About image for screen readers. Required whenever an image is set.
+
+      - name: navigation
+        label: Primary navigation
+        widget: list
+        summary: '{{fields.label}}'
+        collapsed: true
+        hint: Links shown in the header and mobile menu. Keep the order you want visitors to see.
+        fields:
+          - name: id
+            label: Section
+            widget: select
+            required: true
+            options: &sectionOptions
+              - label: 'Home (#home)'
+                value: home
+              - label: 'About (#about)'
+                value: about
+              - label: 'Teaching (#teaching)'
+                value: teaching
+              - label: 'Research (#research)'
+                value: research
+              - label: 'Publications (#publications)'
+                value: publications
+              - label: 'Experience (#experience)'
+                value: experience
+              - label: 'Qualifications (#qualifications)'
+                value: qualifications
+              - label: 'Achievements (#achievements)'
+                value: achievements
+              - label: 'Conferences & Activities (#conferences)'
+                value: conferences
+              - label: 'Academic Profiles (#profiles)'
+                value: profiles
+              - label: 'Contact (#contact)'
+                value: contact
+          - name: label
+            label: Link label
+            widget: string
+            required: true
+
+      - name: footerLinks
+        label: Footer sitemap links
+        widget: list
+        summary: '{{fields.label}}'
+        collapsed: true
+        hint: Full list of section links shown in the footer.
+        fields:
+          - name: id
+            label: Section
+            widget: select
+            required: true
+            options: *sectionOptions
+          - name: label
+            label: Link label
+            widget: string
+            required: true
+
+      - name: footer
+        label: Footer
+        widget: object
+        fields:
+          - name: tagline
+            label: Footer tagline
+            widget: text
+            hint: Short statement under your name in the footer.
+
+      - name: seo
+        label: SEO & Social Sharing
+        widget: object
+        fields:
+          - name: title
+            label: Browser / search title
+            widget: string
+            hint: Browser tab title and search-result headline. Roughly 50–60 characters works best.
+          - name: description
+            label: Meta description
+            widget: text
+            hint: Snippet shown in search engines. Roughly 150–160 characters works best.
+          - name: author
+            label: Author
+            widget: string
+            hint: Value for the meta author tag, usually your full name.
+          - name: siteName
+            label: Site name (Open Graph)
+            widget: string
+            hint: Used for og:site_name when the page is shared.
+          - name: ogTitle
+            label: Social share title (Open Graph)
+            widget: string
+            hint: Headline shown when the link is shared on social platforms.
+          - name: ogDescription
+            label: Social share description (Open Graph)
+            widget: text
+            hint: Description shown when the link is shared on social platforms.
+          - name: ogImage
+            label: Social share image (Open Graph)
+            widget: image
+            hint: Recommended 1200 × 630 px. Replace the bundled /images/og-image.png with a real preview image when ready.
+          - name: ogImageAlt
+            label: Social share image alt text
+            widget: string
+            hint: Describes the share image for assistive technology.
+          - name: twitterTitle
+            label: Twitter / X share title
+            widget: string
+          - name: twitterDescription
+            label: Twitter / X share description
+            widget: text
+          - name: twitterImage
+            label: Twitter / X share image
+            widget: image
+            hint: Image shown on X/Twitter cards. Leave as the bundled image or choose another 1200 × 630 upload.
+          - name: themeColor
+            label: Browser theme colour
+            widget: string
+            pattern:
+              - '^#[0-9a-fA-F]{6}$'
+              - Use a 6-digit hex colour such as #142B4A.
+            hint: Hex colour browsers use for toolbars and tab accents.
+          - name: siteUrl
+            label: Production site URL (optional)
+            widget: string
+            type: url
+            required: false
+            hint: e.g. https://your-domain.vercel.app. When set, canonical, og:url, and absolute share-image URLs are added. Leave empty to use relative share-image paths.
+
+  # --------------------------------------------------------------------------
+  # 2. Home — hero + about
+  # --------------------------------------------------------------------------
+  - name: home
+    label: Home (Hero & About)
+    file: content/home.json
+    icon: home
+    fields:
+      - name: hero
+        label: Hero section
+        widget: object
+        fields:
+          - name: eyebrow
+            label: Eyebrow label
+            widget: string
+            hint: Small label above the main headline.
+          - name: intro
+            label: Introduction paragraph
+            widget: text
+            hint: The main statement on the right side of the hero.
+          - name: primaryCta
+            label: Primary button label
+            widget: string
+            hint: Scrolls visitors to the About section.
+          - name: secondaryCta
+            label: CV button label
+            widget: string
+            hint: Downloads the CV PDF configured in Site Settings & SEO.
+          - name: tertiaryCta
+            label: Contact link label
+            widget: string
+            hint: Scrolls visitors to the Contact section.
+          - name: portraitBadge
+            label: Portrait badge (real photo)
+            widget: string
+            hint: Small badge shown on the hero portrait once “Portrait is still a placeholder” is switched off.
+          - name: portraitPlaceholderLabel
+            label: Portrait placeholder label
+            widget: string
+            hint: Small label shown on the hero portrait while the placeholder flag is switched on.
+          - name: focusCard
+            label: Floating focus card
+            widget: object
+            fields:
+              - name: label
+                label: Card label
+                widget: string
+              - name: value
+                label: Card value
+                widget: string
+          - name: pillars
+            label: Hero pillars
+            widget: list
+            summary: '{{fields.title}}'
+            collapsed: true
+            hint: Three short strengths shown beneath the hero introduction.
+            fields:
+              - name: icon
+                label: Icon
+                widget: select
+                options: &iconOptions
+                  - ArrowRight
+                  - ArrowUp
+                  - ArrowUpDown
+                  - ArrowUpRight
+                  - Award
+                  - BookMarked
+                  - BookOpen
+                  - Briefcase
+                  - Building2
+                  - CalendarDays
+                  - Check
+                  - CheckCircle2
+                  - CircleAlert
+                  - Clock
+                  - Compass
+                  - Download
+                  - ExternalLink
+                  - FileText
+                  - FlaskConical
+                  - Globe2
+                  - GraduationCap
+                  - Info
+                  - Landmark
+                  - Library
+                  - Lightbulb
+                  - Link2
+                  - LoaderCircle
+                  - Mail
+                  - MailCheck
+                  - MapPin
+                  - Medal
+                  - Menu
+                  - MessagesSquare
+                  - Microscope
+                  - PenLine
+                  - Phone
+                  - Presentation
+                  - Quote
+                  - RotateCcw
+                  - ScrollText
+                  - Search
+                  - SearchX
+                  - Send
+                  - Shapes
+                  - Sparkles
+                  - Star
+                  - Target
+                  - Trophy
+                  - Users
+                  - X
+                default: BookOpen
+                hint: Lucide icon shown on the card. Only icons available in the site can be chosen.
+              - name: title
+                label: Title
+                widget: string
+              - name: text
+                label: Description
+                widget: text
+
+      - name: about
+        label: About section
+        widget: object
+        fields:
+          - name: eyebrow
+            label: Eyebrow label
+            widget: string
+          - name: title
+            label: Section title
+            widget: string
+          - name: paragraphs
+            label: Paragraphs
+            widget: list
+            hint: One paragraph per list item. Anything left in [square brackets] is placeholder copy.
+          - name: philosophy
+            label: Academic philosophy callout
+            widget: object
+            fields:
+              - name: label
+                label: Callout label
+                widget: string
+              - name: text
+                label: Statement
+                widget: text
+          - name: info
+            label: Quick facts
+            widget: list
+            summary: '{{fields.label}}'
+            collapsed: true
+            hint: Label / value pairs shown under the About text.
+            fields:
+              - name: label
+                label: Label
+                widget: string
+              - name: value
+                label: Value
+                widget: string
+              - name: icon
+                label: Icon
+                widget: select
+                options: *iconOptions
+                default: Briefcase
+          - name: expertiseLabel
+            label: Expertise list heading
+            widget: string
+          - name: expertise
+            label: Areas of expertise
+            widget: list
+            hint: One area per list item, shown as small tags.
+          - name: imageBadge
+            label: About image badge
+            widget: string
+            hint: Small badge shown over the About image. The image and alt text are in Site Settings & SEO → Identity, Contact & Images.
+          - name: quickLinks
+            label: Quick links
+            widget: list
+            summary: '{{fields.label}}'
+            collapsed: true
+            hint: Buttons shown under the About text. Link to sections on this page.
+            fields:
+              - name: label
+                label: Link label
+                widget: string
+              - name: href
+                label: Section anchor
+                widget: string
+                pattern:
+                  - '^#[a-z0-9-]+$'
+                  - 'Use a section anchor such as #teaching or #experience.'
+                hint: Must start with # and match a section id on the page.
+
+  # --------------------------------------------------------------------------
+  # 3. Teaching
+  # --------------------------------------------------------------------------
+  - name: teaching
+    label: Teaching
+    file: content/teaching.json
+    icon: school
+    fields:
+      - name: eyebrow
+        label: Eyebrow label
+        widget: string
+      - name: title
+        label: Section title
+        widget: string
+      - name: description
+        label: Section introduction
+        widget: text
+      - name: coursesLabel
+        label: Courses heading
+        widget: string
+      - name: courses
+        label: Courses
+        widget: list
+        summary: '{{fields.code}} — {{fields.title}}'
+        collapsed: true
+        hint: Course cards shown in the Teaching section.
+        fields:
+          - name: code
+            label: Course code
+            widget: string
+            hint: Short code shown in the top-right badge, e.g. CRS 101.
+          - name: title
+            label: Course title
+            widget: string
+          - name: level
+            label: Level
+            widget: select
+            default: Undergraduate
+            options:
+              - Undergraduate
+              - Postgraduate
+              - Professional Development
+            hint: Level label shown above the course title.
+          - name: summary
+            label: Course summary
+            widget: text
+            hint: Central themes, learning outcomes, and teaching approach.
+          - name: icon
+            label: Icon
+            widget: select
+            options: *iconOptions
+            default: BookOpen
+      - name: approach
+        label: Teaching approach & mentorship
+        widget: list
+        summary: '{{fields.title}}'
+        collapsed: true
+        hint: Blocks shown beneath the courses (e.g. Teaching Methodology, Mentorship & Supervision).
+        fields:
+          - name: title
+            label: Heading
+            widget: string
+          - name: icon
+            label: Icon
+            widget: select
+            options: *iconOptions
+            default: Lightbulb
+          - name: description
+            label: Short introduction
+            widget: string
+            hint: One line shown under the heading.
+          - name: points
+            label: Bullet points
+            widget: list
+            hint: One point per list item.
+
+  # --------------------------------------------------------------------------
+  # 4. Research
+  # --------------------------------------------------------------------------
+  - name: research
+    label: Research
+    file: content/research.json
+    icon: science
+    fields:
+      - name: eyebrow
+        label: Eyebrow label
+        widget: string
+      - name: title
+        label: Section title
+        widget: string
+      - name: description
+        label: Section introduction
+        widget: text
+      - name: areasLabel
+        label: Research areas heading
+        widget: string
+      - name: areas
+        label: Primary research areas
+        widget: list
+        summary: '{{fields.title}}'
+        collapsed: true
+        fields:
+          - name: title
+            label: Research area
+            widget: string
+          - name: description
+            label: Description
+            widget: text
+            hint: The questions that guide this research area.
+          - name: icon
+            label: Icon
+            widget: select
+            options: *iconOptions
+            default: Sparkles
+      - name: projectsLabel
+        label: Projects heading
+        widget: string
+      - name: projects
+        label: Current research projects
+        widget: list
+        summary: '{{fields.title}}'
+        collapsed: true
+        fields:
+          - name: title
+            label: Project title
+            widget: string
+          - name: status
+            label: Status
+            widget: select
+            default: In progress
+            options:
+              - In progress
+              - Ongoing
+              - Planned
+              - Completed
+            hint: Status badge shown above the project title.
+          - name: period
+            label: Period
+            widget: string
+            hint: Time span label, e.g. 2024 – Present.
+          - name: description
+            label: Description
+            widget: text
+            hint: Research question, approach, and intended contribution.
+      - name: objectivesLabel
+        label: Objectives heading
+        widget: string
+      - name: objectives
+        label: Research objectives
+        widget: list
+        hint: One objective per list item. Shown in the navy panel.
+      - name: collaboration
+        label: Collaboration callout
+        widget: object
+        fields:
+          - name: title
+            label: Heading
+            widget: string
+          - name: text
+            label: Text
+            widget: text
+            hint: Describe the disciplines, institutions, or project types you would like to collaborate on.
+          - name: cta
+            label: Button label
+            widget: string
+            hint: Button links to the Contact section.
+
+  # --------------------------------------------------------------------------
+  # 5. Publications section copy (entries live in the Publications collection)
+  # --------------------------------------------------------------------------
+  - name: publications_section
+    label: Publications Section
+    file: content/publications.json
+    icon: menu_book
+    fields:
+      - name: eyebrow
+        label: Eyebrow label
+        widget: string
+      - name: title
+        label: Section title
+        widget: string
+      - name: description
+        label: Section introduction
+        widget: text
+      - name: sampleNotice
+        label: Sample placeholder notice
+        widget: text
+        hint: Banner shown above the publications list whenever at least one entry has “Mark as sample placeholder” switched on. Delete the sample entries and this banner disappears automatically.
+      - name: emptyTitle
+        label: No search results title
+        widget: string
+        hint: Heading when a search or category filter matches no publications.
+      - name: emptyText
+        label: No search results text
+        widget: text
+        hint: Guidance shown under the no-results heading.
+      - name: noItemsTitle
+        label: No publications title
+        widget: string
+        hint: Heading when the Publications collection is empty.
+      - name: noItemsText
+        label: No publications text
+        widget: text
+        hint: Guidance shown when no publication entries exist yet.
+
+  # --------------------------------------------------------------------------
+  # 6. Experience
+  # --------------------------------------------------------------------------
+  - name: experience
+    label: Experience
+    file: content/experience.json
+    icon: work
+    fields:
+      - name: eyebrow
+        label: Eyebrow label
+        widget: string
+      - name: title
+        label: Section title
+        widget: string
+      - name: description
+        label: Section introduction
+        widget: text
+      - name: items
+        label: Appointments
+        widget: list
+        summary: '{{fields.role}}'
+        collapsed: true
+        hint: Roles are displayed in the order listed. Dates are free text so you can use placeholder tokens until confirmed.
+        fields:
+          - name: role
+            label: Role / position
+            widget: string
+          - name: institution
+            label: Institution / organisation
+            widget: string
+          - name: location
+            label: Location
+            widget: string
+          - name: start
+            label: Start
+            widget: string
+            hint: e.g. 2021
+          - name: end
+            label: End
+            widget: string
+            hint: e.g. 2024 or Present
+          - name: type
+            label: Appointment type
+            widget: select
+            default: Academic Appointment
+            options:
+              - Academic Appointment
+              - Teaching Position
+              - Research Position
+              - Administrative Responsibility
+              - Visiting Position
+              - Professional Service
+          - name: description
+            label: Description
+            widget: text
+            hint: Teaching, research, and service responsibilities.
+          - name: highlights
+            label: Highlights
+            widget: list
+            hint: One key responsibility or achievement per list item.
+
+  # --------------------------------------------------------------------------
+  # 7. Qualifications
+  # --------------------------------------------------------------------------
+  - name: qualifications
+    label: Qualifications
+    file: content/qualifications.json
+    icon: card_membership
+    fields:
+      - name: eyebrow
+        label: Eyebrow label
+        widget: string
+      - name: title
+        label: Section title
+        widget: string
+      - name: description
+        label: Section introduction
+        widget: text
+      - name: educationLabel
+        label: Education heading
+        widget: string
+      - name: certificationsLabel
+        label: Certifications heading
+        widget: string
+      - name: trainingLabel
+        label: Training heading
+        widget: string
+      - name: education
+        label: Education
+        widget: list
+        summary: '{{fields.degree}}'
+        collapsed: true
+        fields:
+          - name: degree
+            label: Degree / qualification
+            widget: string
+          - name: field
+            label: Field of study
+            widget: string
+          - name: institution
+            label: Institution
+            widget: string
+          - name: location
+            label: Location
+            widget: string
+          - name: year
+            label: Year / dates
+            widget: string
+          - name: details
+            label: Details
+            widget: string
+            hint: Thesis title, research focus, or academic honours.
+          - name: icon
+            label: Icon
+            widget: select
+            options: *iconOptions
+            default: GraduationCap
+      - name: certifications
+        label: Professional certifications
+        widget: list
+        summary: '{{fields.name}}'
+        collapsed: true
+        fields:
+          - name: name
+            label: Certification
+            widget: string
+          - name: issuer
+            label: Issuing organisation
+            widget: string
+          - name: year
+            label: Year
+            widget: string
+          - name: details
+            label: Details
+            widget: string
+            hint: Credential ID or brief note.
+      - name: training
+        label: Training & workshops
+        widget: list
+        summary: '{{fields.name}}'
+        collapsed: true
+        fields:
+          - name: name
+            label: Workshop or training
+            widget: string
+          - name: provider
+            label: Provider / institution
+            widget: string
+          - name: year
+            label: Year
+            widget: string
+
+  # --------------------------------------------------------------------------
+  # 8. Achievements
+  # --------------------------------------------------------------------------
+  - name: achievements
+    label: Achievements
+    file: content/achievements.json
+    icon: emoji_events
+    fields:
+      - name: eyebrow
+        label: Eyebrow label
+        widget: string
+      - name: title
+        label: Section title
+        widget: string
+      - name: description
+        label: Section introduction
+        widget: text
+      - name: items
+        label: Achievements & awards
+        widget: list
+        summary: '{{fields.title}}'
+        collapsed: true
+        fields:
+          - name: category
+            label: Category
+            widget: select
+            default: Academic Award
+            options:
+              - Academic Award
+              - Scholarship
+              - Research Grant
+              - Professional Recognition
+              - Academic Leadership
+              - Notable Contribution
+              - Fellowship
+              - Other
+            hint: Short category badge shown on the card.
+          - name: title
+            label: Title
+            widget: string
+          - name: organisation
+            label: Awarding body / organisation
+            widget: string
+          - name: year
+            label: Year
+            widget: string
+          - name: description
+            label: Description
+            widget: text
+            hint: Briefly describe the award or contribution and why it matters.
+          - name: icon
+            label: Icon
+            widget: select
+            options: *iconOptions
+            default: Award
+
+  # --------------------------------------------------------------------------
+  # 9. Conferences & activities
+  # --------------------------------------------------------------------------
+  - name: conferences
+    label: Conferences & Activities
+    file: content/conferences.json
+    icon: groups
+    fields:
+      - name: eyebrow
+        label: Eyebrow label
+        widget: string
+      - name: title
+        label: Section title
+        widget: string
+      - name: description
+        label: Section introduction
+        widget: text
+      - name: events
+        label: Events
+        widget: list
+        summary: '{{fields.title}}'
+        collapsed: true
+        hint: Conferences, guest lectures, workshops, and other activities shown as cards.
+        fields:
+          - name: type
+            label: Event type
+            widget: select
+            default: Conference
+            options:
+              - Conference
+              - Guest Lecture
+              - Workshop
+              - Seminar
+              - Invited Talk
+              - Professional Activity
+            hint: Badge shown at the top-left of the card.
+          - name: title
+            label: Talk / paper / session title
+            widget: string
+          - name: event
+            label: Conference, host, or organising body
+            widget: string
+          - name: role
+            label: Your role
+            widget: string
+            hint: e.g. Presenter, Invited Speaker, Facilitator.
+          - name: location
+            label: Location
+            widget: string
+          - name: date
+            label: Date
+            widget: string
+            hint: Free-text date label, e.g. Jun 2025 or [Month Year].
+          - name: description
+            label: Description
+            widget: text
+            hint: One sentence about the paper, panel, or session.
+          - name: image
+            label: Card image (optional)
+            widget: image
+            required: false
+            hint: Optional. Upload or choose an image to replace the navy icon panel on the card.
+          - name: imageAlt
+            label: Card image alt text
+            widget: string
+            required: false
+            hint: Required whenever a card image is set — describe the image for screen readers. Falls back to the title if left empty.
+          - name: icon
+            label: Fallback icon
+            widget: select
+            options: *iconOptions
+            default: Presentation
+            hint: Icon shown in the navy panel when no card image is set.
+      - name: membershipsLabel
+        label: Memberships heading
+        widget: string
+      - name: memberships
+        label: Professional memberships
+        widget: list
+        summary: '{{fields.name}}'
+        collapsed: true
+        fields:
+          - name: name
+            label: Association / society / network
+            widget: string
+          - name: role
+            label: Role
+            widget: string
+            hint: Member, committee role, or office held.
+          - name: since
+            label: Since
+            widget: string
+            hint: Year or period; the page prefixes this with “Since”.
+
+  # --------------------------------------------------------------------------
+  # 10. Academic profiles (fixed platforms; only filled URLs are shown)
+  # --------------------------------------------------------------------------
+  - name: academic_profiles
+    label: Academic Profiles
+    file: content/academic-profiles.json
+    icon: link
+    fields:
+      - name: eyebrow
+        label: Eyebrow label
+        widget: string
+      - name: title
+        label: Section title
+        widget: string
+      - name: description
+        label: Section introduction
+        widget: text
+      - name: emptyTitle
+        label: Empty state title
+        widget: string
+        hint: Shown when no profile URLs are configured.
+      - name: emptyText
+        label: Empty state text
+        widget: text
+        hint: Guidance shown when no profile URLs are configured.
+      - name: items
+        label: Profile platforms
+        widget: list
+        summary: '{{fields.name}}'
+        collapsed: true
+        allow_add: false
+        allow_remove: false
+        allow_reorder: false
+        hint: 'Six fixed platforms so icons stay consistent. Paste a full https:// profile URL to activate a platform; leave it empty to keep it hidden. Example ORCID: https://orcid.org/0000-0000-0000-0000'
+        fields:
+          - name: id
+            label: Platform
+            widget: select
+            required: true
+            options:
+              - label: 'Google Scholar'
+                value: googleScholar
+              - label: 'ORCID'
+                value: orcid
+              - label: 'ResearchGate'
+                value: researchGate
+              - label: 'LinkedIn'
+                value: linkedin
+              - label: 'Academia.edu'
+                value: academia
+              - label: 'Institutional Profile'
+                value: institution
+          - name: name
+            label: Platform name
+            widget: string
+            hint: Display name shown on the profile card.
+          - name: url
+            label: Profile URL (optional)
+            widget: string
+            type: url
+            required: false
+            hint: Full https:// link to your profile. Leave empty to hide this platform.
+          - name: description
+            label: Short description (optional)
+            widget: string
+            required: false
+            hint: Shown under the platform name on the profile card.
+
+  # --------------------------------------------------------------------------
+  # 11. Contact section copy (form fields are fixed in the site)
+  # --------------------------------------------------------------------------
+  - name: contact
+    label: Contact
+    file: content/contact.json
+    icon: mail
+    fields:
+      - name: eyebrow
+        label: Eyebrow label
+        widget: string
+      - name: title
+        label: Section title
+        widget: string
+      - name: description
+        label: Section introduction
+        widget: text
+      - name: formTitle
+        label: Form heading
+        widget: string
+      - name: formNote
+        label: Form note
+        widget: string
+        hint: Small note shown above the form fields.

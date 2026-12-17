@@ -1,12 +1,12 @@
 // Generates a clearly-marked placeholder CV PDF so the "Download CV" button
-// works out of the box. Replace public/documents/full-name-academic-cv.pdf
-// (or point site.cvFile in src/data/lecturerData.js to your own PDF).
+// works out of the box. Replace public/uploads/full-name-academic-cv.pdf via
+// the CMS (Site Settings & SEO -> CV PDF) or swap the file directly.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const outputPath = resolve(__dirname, '../public/documents/full-name-academic-cv.pdf')
+const outputPath = resolve(__dirname, '../public/uploads/full-name-academic-cv.pdf')
 
 const W = 595.28
 const H = 841.89
@@ -58,7 +58,7 @@ text('FN', 517, H - 82, { font: 'F3', size: 19, color: GOLD_LIGHT })
 rect(48, H - 206, W - 96, 44, MIST)
 rect(48, H - 206, 4, 44, GOLD)
 text('PLACEHOLDER DOCUMENT - NOT A REAL CURRICULUM VITAE', 62, H - 179, { font: 'F2', size: 8.6, color: NAVY, charSpace: 0.3 })
-text('Replace public/documents/full-name-academic-cv.pdf with your own PDF before publishing.', 62, H - 193, { font: 'F1', size: 8.4, color: MUTED })
+text('Replace public/uploads/full-name-academic-cv.pdf with your own PDF via the CMS before publishing.', 62, H - 193, { font: 'F1', size: 8.4, color: MUTED })
 
 let y = H - 238
 
@@ -111,7 +111,7 @@ y -= 24
 section('Selected Publications (Sample Placeholders)')
 text('No real publications are listed in this template. Add your published works in', 48, y, { size: 9.6 })
 y -= 13
-text('src/data/lecturerData.js and replace this PDF with your full academic CV.', 48, y, { size: 9.6 })
+text('the CMS Publications panel and replace this PDF with your full academic CV.', 48, y, { size: 9.6 })
 y -= 24
 
 section('Awards, Grants & Certifications')

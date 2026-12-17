@@ -1,0 +1,60 @@
+{
+  "eyebrow": "Academic Experience",
+  "title": "Appointments, affiliations & academic service",
+  "description": "A chronological overview of academic roles, research positions, and administrative contributions.",
+  "items": [
+    {
+      "role": "[Current Academic Position]",
+      "institution": "[University Name]",
+      "location": "[City, Country]",
+      "start": "[Start Year]",
+      "end": "Present",
+      "type": "Academic Appointment",
+      "description": "[Summarise your current teaching, research, and service responsibilities.]",
+      "highlights": [
+        "[Key responsibility or achievement 01]",
+        "[Key responsibility or achievement 02]",
+        "[Key responsibility or achievement 03]"
+      ]
+    },
+    {
+      "role": "[Previous Teaching Position]",
+      "institution": "[Previous Institution]",
+      "location": "[City, Country]",
+      "start": "[Start Year]",
+      "end": "[End Year]",
+      "type": "Teaching Position",
+      "description": "[Summarise the courses taught, student cohorts, and departmental contributions.]",
+      "highlights": [
+        "[Key responsibility or achievement 01]",
+        "[Key responsibility or achievement 02]"
+      ]
+    },
+    {
+      "role": "[Research Position or Postdoctoral Role]",
+      "institution": "[Research Institution]",
+      "location": "[City, Country]",
+      "start": "[Start Year]",
+      "end": "[End Year]",
+      "type": "Research Position",
+      "description": "[Summarise the research programme, methods, and outputs of this role.]",
+      "highlights": [
+        "[Key responsibility or achievement 01]",
+        "[Key responsibility or achievement 02]"
+      ]
+    },
+    {
+      "role": "[Administrative or Coordination Role]",
+      "institution": "[University or Organisation]",
+      "location": "[City, Country]",
+      "start": "[Start Year]",
+      "end": "[End Year]",
+      "type": "Administrative Responsibility",
+      "description": "[Describe the committee, programme, or initiative you supported.]",
+      "highlights": [
+        "[Key responsibility or achievement 01]",
+        "[Key responsibility or achievement 02]"
+      ]
+    }
+  ]
+}

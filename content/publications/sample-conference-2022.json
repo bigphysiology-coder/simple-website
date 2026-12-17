@@ -1,0 +1,14 @@
+{
+  "category": "Conference Papers",
+  "title": "[Sample Conference Paper Title — Replace With Your Paper]",
+  "authors": "[Author One], [Co-author Two]",
+  "year": 2022,
+  "venue": "[Proceedings of the Conference Name], pp. XX–XX",
+  "abstract": "Sample placeholder abstract. Replace this text with a short description of the paper, its method, and its contribution.",
+  "keywords": [
+    "sample",
+    "conference paper",
+    "placeholder"
+  ],
+  "isSample": true
+}

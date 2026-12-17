@@ -1,0 +1,72 @@
+{
+  "eyebrow": "Teaching & Expertise",
+  "title": "Teaching that connects rigorous theory with purposeful practice.",
+  "description": "My teaching spans [Subject Area] and [Specialisation], combining disciplinary foundations with research-informed practice, attentive mentorship, and project supervision.",
+  "coursesLabel": "Courses Taught",
+  "courses": [
+    {
+      "code": "[CRS 101]",
+      "title": "[Foundational Course Title]",
+      "level": "Undergraduate",
+      "summary": "[Outline the central themes, learning outcomes, and teaching approach of this course.]",
+      "icon": "BookOpen"
+    },
+    {
+      "code": "[CRS 205]",
+      "title": "[Core Course Title]",
+      "level": "Undergraduate",
+      "summary": "[Outline the central themes, learning outcomes, and teaching approach of this course.]",
+      "icon": "Library"
+    },
+    {
+      "code": "[CRS 310]",
+      "title": "[Advanced Course Title]",
+      "level": "Undergraduate",
+      "summary": "[Outline the central themes, learning outcomes, and teaching approach of this course.]",
+      "icon": "PenLine"
+    },
+    {
+      "code": "[CRS 401]",
+      "title": "[Specialised Course Title]",
+      "level": "Postgraduate",
+      "summary": "[Outline the central themes, learning outcomes, and teaching approach of this course.]",
+      "icon": "Globe2"
+    },
+    {
+      "code": "[CRS 512]",
+      "title": "[Seminar Course Title]",
+      "level": "Postgraduate",
+      "summary": "[Outline the central themes, learning outcomes, and teaching approach of this course.]",
+      "icon": "MessagesSquare"
+    },
+    {
+      "code": "[CRS 620]",
+      "title": "[Research Methods Course Title]",
+      "level": "Postgraduate",
+      "summary": "[Outline the central themes, learning outcomes, and teaching approach of this course.]",
+      "icon": "FlaskConical"
+    }
+  ],
+  "approach": [
+    {
+      "title": "Teaching Methodology",
+      "icon": "Lightbulb",
+      "description": "How I design learning experiences.",
+      "points": [
+        "Seminar-led discussions that connect theory with current debates",
+        "Applied assignments and scaffolded, timely feedback",
+        "Research-informed reading and case-based learning"
+      ]
+    },
+    {
+      "title": "Mentorship & Supervision",
+      "icon": "Users",
+      "description": "How I support students beyond the lecture hall.",
+      "points": [
+        "Undergraduate and postgraduate project supervision",
+        "Dissertation and research-proposal guidance",
+        "Regular office hours and career mentoring"
+      ]
+    }
+  ]
+}

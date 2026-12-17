@@ -1,0 +1,10 @@
+{
+  "eyebrow": "Publications",
+  "title": "Selected publications & scholarly work",
+  "description": "Journal articles, conference papers, book chapters, and research reports. Search by title, author, venue, or keyword, filter by category, and sort by publication year.",
+  "sampleNotice": "Template preview: entries marked “Sample placeholder” illustrate the publication layout and search tools. They are not real publications — replace them with your own verified works in the CMS Publications panel, or delete the sample entries before publishing.",
+  "emptyTitle": "No publications found",
+  "emptyText": "Try a different keyword, choose another category, or reset the search and filters.",
+  "noItemsTitle": "Publications will be listed here",
+  "noItemsText": "Add your journal articles, conference papers, book chapters, and reports in the CMS Publications panel."
+}

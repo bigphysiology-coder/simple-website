@@ -1,0 +1,55 @@
+{
+  "eyebrow": "Achievements & Awards",
+  "title": "Recognition, grants & academic leadership",
+  "description": "Selected awards, scholarships, grants, and contributions that reflect a commitment to academic excellence and service.",
+  "items": [
+    {
+      "category": "Academic Award",
+      "title": "[Academic Award or Honour]",
+      "organisation": "[Awarding Institution or Body]",
+      "year": "[Year]",
+      "description": "[Briefly describe the award and why it was conferred.]",
+      "icon": "Trophy"
+    },
+    {
+      "category": "Scholarship",
+      "title": "[Scholarship or Fellowship]",
+      "organisation": "[Awarding Institution or Funder]",
+      "year": "[Year]",
+      "description": "[Briefly describe the scholarship and the study or research it supported.]",
+      "icon": "Medal"
+    },
+    {
+      "category": "Research Grant",
+      "title": "[Research Grant Title]",
+      "organisation": "[Funder or Institution]",
+      "year": "[Year]",
+      "description": "[Summarise the project focus, your role, and the funding awarded if appropriate.]",
+      "icon": "FlaskConical"
+    },
+    {
+      "category": "Professional Recognition",
+      "title": "[Professional Recognition or Prize]",
+      "organisation": "[Awarding Body]",
+      "year": "[Year]",
+      "description": "[Briefly describe the recognition and its significance.]",
+      "icon": "Star"
+    },
+    {
+      "category": "Academic Leadership",
+      "title": "[Academic Leadership Role]",
+      "organisation": "[Department, Committee, or Society]",
+      "year": "[Year]",
+      "description": "[Describe the initiative led, the team involved, and the outcome.]",
+      "icon": "Users"
+    },
+    {
+      "category": "Notable Contribution",
+      "title": "[Notable Contribution or Invited Role]",
+      "organisation": "[Institution or Organisation]",
+      "year": "[Year]",
+      "description": "[Briefly describe the contribution and the community it served.]",
+      "icon": "Lightbulb"
+    }
+  ]
+}

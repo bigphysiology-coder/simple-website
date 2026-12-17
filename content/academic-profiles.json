@@ -1,0 +1,45 @@
+{
+  "eyebrow": "Professional Profiles",
+  "title": "Academic profiles & professional networks",
+  "description": "Verified profiles on scholarly and professional platforms. Only active links are displayed.",
+  "emptyTitle": "Profile links coming soon",
+  "emptyText": "Verified academic and professional profile links will be listed here once they are available.",
+  "items": [
+    {
+      "id": "googleScholar",
+      "name": "Google Scholar",
+      "url": "",
+      "description": "Citations, h-index, and full publication list"
+    },
+    {
+      "id": "orcid",
+      "name": "ORCID",
+      "url": "",
+      "description": "Verified researcher identifier and works"
+    },
+    {
+      "id": "researchGate",
+      "name": "ResearchGate",
+      "url": "",
+      "description": "Publications, projects, and scholarly network"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "url": "",
+      "description": "Professional background and academic network"
+    },
+    {
+      "id": "academia",
+      "name": "Academia.edu",
+      "url": "",
+      "description": "Papers, talks, and research interests"
+    },
+    {
+      "id": "institution",
+      "name": "Institutional Profile",
+      "url": "",
+      "description": "Official faculty or staff profile"
+    }
+  ]
+}

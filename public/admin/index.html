@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Content Manager | Academic Portfolio</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+        margin: 0;
+      }
+
+      body {
+        background: #f5f7fa;
+        color: #142b4a;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      }
+
+      #nc-root {
+        min-height: 100vh;
+      }
+
+      #cms-boot {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 85% 15%, rgba(197, 161, 90, 0.16), transparent 42%),
+          #f5f7fa;
+        text-align: center;
+      }
+
+      .boot-card {
+        width: 100%;
+        max-width: 24rem;
+        padding: 36px 28px 32px;
+        border: 1px solid #dce3ec;
+        border-radius: 24px;
+        background: #ffffff;
+        box-shadow: 0 24px 60px -28px rgba(20, 43, 74, 0.35);
+      }
+
+      .boot-mark {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        margin: 0 auto;
+        border-radius: 16px;
+        background: #142b4a;
+        color: #e4d2aa;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        box-shadow: inset 0 0 0 1px rgba(197, 161, 90, 0.45);
+      }
+
+      .boot-spinner {
+        width: 26px;
+        height: 26px;
+        margin: 24px auto 14px;
+        border: 2.5px solid #dce3ec;
+        border-top-color: #c5a15a;
+        border-radius: 50%;
+        animation: boot-spin 0.85s linear infinite;
+      }
+
+      .boot-error .boot-spinner {
+        display: none;
+      }
+
+      .boot-title {
+        margin: 0;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      .boot-text {
+        margin: 10px 0 0;
+        color: #556274;
+        font-size: 0.875rem;
+        line-height: 1.65;
+      }
+
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .boot-spinner {
+          animation-duration: 2.4s;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="nc-root"></div>
+
+    <!-- Shown until Sveltia CMS mounts, or if the CDN script cannot load. -->
+    <div id="cms-boot" role="status" aria-live="polite">
+      <div class="boot-card">
+        <div class="boot-mark" aria-hidden="true">AP</div>
+        <div class="boot-spinner" aria-hidden="true"></div>
+        <h1 class="boot-title">Content Manager</h1>
+        <p id="cms-boot-text" class="boot-text">Loading the academic portfolio dashboard…</p>
+      </div>
+    </div>
+
+    <noscript>
+      <p style="padding: 24px; text-align: center">
+        JavaScript is required to use the content manager. Enable JavaScript and reload this page.
+      </p>
+    </noscript>
+
+    <script>
+      // Defer automatic initialization until after we supply the backend URL.
+      window.CMS_MANUAL_INIT = true
+    </script>
+
+    <!-- Sveltia CMS 5.10.0 (pinned). Loaded from a CDN so no build step is needed. -->
+    <script
+      src="https://unpkg.com/@sveltia/cms@5.10.0/dist/sveltia-cms.js"
+      onerror="window.__cmsBootError && window.__cmsBootError()"
+    ></script>
+
+    <script>
+      ;(function () {
+        var boot = document.getElementById('cms-boot')
+        var bootText = document.getElementById('cms-boot-text')
+
+        function showError(message) {
+          if (!boot) return
+          boot.classList.add('boot-error')
+          boot.setAttribute('role', 'alert')
+          if (bootText) bootText.textContent = message
+        }
+
+        window.__cmsBootError = function () {
+          showError(
+            'The content manager script could not be loaded. Check your internet connection, then reload this page.',
+          )
+        }
+
+        async function start() {
+          if (!window.CMS || typeof window.CMS.init !== 'function') {
+            window.__cmsBootError()
+            return
+          }
+
+          try {
+            await window.CMS.init({
+              config: {
+                backend: {
+                  // Vercel Functions: /api/auth (OAuth start + token refresh) and
+                  // /api/callback (OAuth redirect). Built from the current origin
+                  // so every deployment and preview URL works without config edits.
+                  base_url: window.location.origin + '/api',
+                  auth_endpoint: 'auth',
+                },
+              },
+            })
+
+            if (boot) boot.remove()
+          } catch (error) {
+            showError(
+              'The content manager could not start. Reload the page to try again.' +
+                (error && error.message ? ' (' + error.message + ')' : ''),
+            )
+          }
+        }
+
+        start()
+      })()
+    </script>
+  </body>
+</html>

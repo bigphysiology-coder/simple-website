@@ -1,0 +1,114 @@
+{
+  "site": {
+    "initials": "FN",
+    "name": "Full Name",
+    "academicTitle": "Lecturer | Researcher | Academic Professional",
+    "department": "Department of [Your Discipline]",
+    "university": "[University Name]",
+    "location": "[City, Country]",
+    "email": "full.name@university.example",
+    "phone": "+000 000 000 000",
+    "address": "[Building Name], [Street Address], [City, Postal Code], [Country]",
+    "cvFile": "/uploads/full-name-academic-cv.pdf",
+    "cvFileName": "Full-Name-Academic-CV.pdf",
+    "profileImage": "/uploads/profile-placeholder.svg",
+    "profileImageAlt": "Editorial placeholder portrait for Full Name",
+    "profileImageIsPlaceholder": true,
+    "aboutImage": "/uploads/about-academic-visual.svg",
+    "aboutImageAlt": "Editorial illustration of an academic workspace with stacked books, an open notebook, and an arched window"
+  },
+  "navigation": [
+    {
+      "id": "home",
+      "label": "Home"
+    },
+    {
+      "id": "about",
+      "label": "About"
+    },
+    {
+      "id": "teaching",
+      "label": "Teaching"
+    },
+    {
+      "id": "research",
+      "label": "Research"
+    },
+    {
+      "id": "publications",
+      "label": "Publications"
+    },
+    {
+      "id": "achievements",
+      "label": "Achievements"
+    },
+    {
+      "id": "contact",
+      "label": "Contact"
+    }
+  ],
+  "footerLinks": [
+    {
+      "id": "home",
+      "label": "Home"
+    },
+    {
+      "id": "about",
+      "label": "About"
+    },
+    {
+      "id": "teaching",
+      "label": "Teaching"
+    },
+    {
+      "id": "research",
+      "label": "Research"
+    },
+    {
+      "id": "publications",
+      "label": "Publications"
+    },
+    {
+      "id": "experience",
+      "label": "Experience"
+    },
+    {
+      "id": "qualifications",
+      "label": "Qualifications"
+    },
+    {
+      "id": "achievements",
+      "label": "Achievements"
+    },
+    {
+      "id": "conferences",
+      "label": "Conferences & Activities"
+    },
+    {
+      "id": "profiles",
+      "label": "Academic Profiles"
+    },
+    {
+      "id": "contact",
+      "label": "Contact"
+    }
+  ],
+  "footer": {
+    "tagline": "Lecturer, researcher, and academic professional committed to inquiry, teaching, and service."
+  },
+  "seo": {
+    "title": "Full Name | Lecturer, Researcher & Academic Professional",
+    "description": "Academic portfolio of Full Name — lecturer, researcher, and academic professional. Explore teaching, research interests, publications, qualifications, achievements, and contact details.",
+    "author": "Full Name",
+    "siteName": "Full Name | Academic Portfolio",
+    "ogTitle": "Full Name | Lecturer, Researcher & Academic Professional",
+    "ogDescription": "Explore the academic portfolio of Full Name — teaching, research, publications, qualifications, achievements, and contact details.",
+    "ogImage": "/images/og-image.png",
+    "ogImageAlt": "Full Name — Academic Portfolio",
+    "twitterTitle": "Full Name | Lecturer, Researcher & Academic Professional",
+    "twitterDescription": "Academic portfolio of Full Name — teaching, research, publications, qualifications, achievements, and contact details.",
+    "twitterImage": "/images/og-image.png",
+    "themeColor": "#142B4A",
+    "siteUrl": ""
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "hero": {
+    "eyebrow": "Academic Portfolio",
+    "intro": "I am a lecturer and researcher working at the intersection of [your primary field] and [your specialisation]. My teaching and scholarship focus on [research theme], with a commitment to rigorous inquiry, thoughtful mentorship, and research that contributes beyond the classroom.",
+    "primaryCta": "View My Profile",
+    "secondaryCta": "Download Academic CV",
+    "tertiaryCta": "Contact Me",
+    "portraitBadge": "Lecturer & Researcher",
+    "portraitPlaceholderLabel": "Portrait placeholder",
+    "focusCard": {
+      "label": "Research Focus",
+      "value": "[Primary Research Area]"
+    },
+    "pillars": [
+      {
+        "icon": "BookOpen",
+        "title": "Teaching & Mentorship",
+        "text": "Research-led courses and attentive supervision for emerging scholars."
+      },
+      {
+        "icon": "Microscope",
+        "title": "Research & Publication",
+        "text": "Rigorous inquiry aimed at academic and public contribution."
+      },
+      {
+        "icon": "Landmark",
+        "title": "Academic Service",
+        "text": "Meaningful contributions to departments, journals, and learned societies."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "About Me",
+    "title": "A scholar committed to teaching, research, and academic service.",
+    "paragraphs": [
+      "I am a [Academic Title] in the [Department Name] at [University Name]. My academic work sits at the intersection of [Primary Field] and [Secondary Field], with a particular interest in [Specific Research Interest]. I teach [Course or Subject Area] and work closely with students at [Undergraduate / Postgraduate] level.",
+      "My academic journey began with a [Bachelor's Degree] in [Field] from [Institution], followed by a [Master's Degree] and a [Doctoral Degree] in [Field] at [Institution]. These chapters shaped my commitment to [Teaching Philosophy or Academic Value] and to research that addresses [Research Problem or Question].",
+      "At [University Name], I contribute to [Departmental Activity or Programme], supervise [Type of Student Work], and collaborate with colleagues on [Project or Initiative]. I welcome conversations with students, researchers, and institutions around [Collaboration Interest]."
+    ],
+    "philosophy": {
+      "label": "Academic Philosophy",
+      "text": "[Add a short statement of your academic philosophy — how you approach teaching, research, and mentorship.]"
+    },
+    "info": [
+      {
+        "label": "Current Position",
+        "value": "Lecturer",
+        "icon": "Briefcase"
+      },
+      {
+        "label": "Institution",
+        "value": "[University Name]",
+        "icon": "Landmark"
+      },
+      {
+        "label": "Department",
+        "value": "[Department Name]",
+        "icon": "Building2"
+      },
+      {
+        "label": "Years of Experience",
+        "value": "[X]+ years",
+        "icon": "CalendarDays"
+      },
+      {
+        "label": "Research Specialisation",
+        "value": "[Primary Research Area]",
+        "icon": "Microscope"
+      }
+    ],
+    "expertiseLabel": "Areas of Expertise",
+    "expertise": [
+      "[Expertise Area 01]",
+      "[Expertise Area 02]",
+      "[Expertise Area 03]",
+      "[Expertise Area 04]"
+    ],
+    "imageBadge": "Academia",
+    "quickLinks": [
+      {
+        "label": "Explore teaching",
+        "href": "#teaching"
+      },
+      {
+        "label": "View academic experience",
+        "href": "#experience"
+      }
+    ]
+  }
+}

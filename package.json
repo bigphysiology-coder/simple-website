@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "generate:cv": "node scripts/generate-placeholder-cv.mjs"
+    "generate:cv": "node scripts/generate-placeholder-cv.mjs",
+    "test:cms": "node scripts/test-cms-oauth.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.93.0",

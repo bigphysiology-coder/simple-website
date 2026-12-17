@@ -282,7 +282,9 @@ export default function Publications() {
                         <span>{publication.venue}</span>
                       </p>
 
-                      <p className="mt-4 text-sm leading-7 text-muted">{publication.abstract}</p>
+                      {publication.abstract && (
+                        <p className="mt-4 text-sm leading-7 text-muted">{publication.abstract}</p>
+                      )}
 
                       {(externalUrl || publication.pdf) && (
                         <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-line pt-5">

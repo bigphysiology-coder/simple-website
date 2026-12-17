@@ -1,0 +1,14 @@
+{
+  "category": "Research Reports",
+  "title": "[Sample Research Report Title — Replace With Your Report]",
+  "authors": "[Author One], [Co-author Two]",
+  "year": 2023,
+  "venue": "[Commissioning Body or Institution], Report No. XX",
+  "abstract": "Sample placeholder summary. Replace this text with the purpose, scope, and key findings of the report.",
+  "keywords": [
+    "sample",
+    "research report",
+    "placeholder"
+  ],
+  "isSample": true
+}
