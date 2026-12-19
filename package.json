@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "generate:cv": "node scripts/generate-placeholder-cv.mjs",
-    "test:cms": "node scripts/test-cms-oauth.mjs"
+    "hash-password": "node scripts/hash-admin-password.mjs",
+    "test:auth": "node scripts/test-admin-auth.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.93.0",

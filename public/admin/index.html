@@ -5,14 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="light" />
     <title>Content Manager | Academic Portfolio</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <style>
       :root {
         color-scheme: light;
       }
 
-      * {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
+      }
+
+      [hidden] {
+        display: none !important;
       }
 
       html,
@@ -22,51 +30,414 @@
       }
 
       body {
-        background: #f5f7fa;
+        background:
+          radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.07), transparent 34rem),
+          radial-gradient(circle at 88% 92%, rgba(197, 161, 90, 0.16), transparent 36rem),
+          #f5f7fa;
         color: #142b4a;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+          'Helvetica Neue', Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
       }
 
       #nc-root {
         min-height: 100vh;
       }
 
+      .view {
+        min-height: 100vh;
+      }
+
+      .shell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        min-height: 100vh;
+        padding: 40px 20px;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 27rem;
+        overflow: hidden;
+        border: 1px solid #dce3ec;
+        border-radius: 24px;
+        background: #ffffff;
+        box-shadow:
+          0 34px 80px -40px rgba(20, 43, 74, 0.5),
+          0 3px 10px rgba(20, 43, 74, 0.05);
+      }
+
+      .card-head {
+        position: relative;
+        padding: 30px 32px 28px;
+        border-bottom: 3px solid #c5a15a;
+        background:
+          radial-gradient(circle at 100% 0%, rgba(197, 161, 90, 0.3), transparent 55%),
+          linear-gradient(150deg, #142b4a 0%, #1c3d66 58%, #142b4a 100%);
+        color: #ffffff;
+      }
+
+      .card-head::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: repeating-linear-gradient(
+          115deg,
+          rgba(255, 255, 255, 0.045) 0 1px,
+          transparent 1px 14px
+        );
+        pointer-events: none;
+      }
+
+      .card-head > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .mark,
+      .boot-mark {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 52px;
+        height: 52px;
+        border: 1px solid rgba(197, 161, 90, 0.95);
+        border-radius: 15px;
+        background: #f8f4ea;
+        color: #142b4a;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 1.08rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.6);
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: #e4d2aa;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .card-head h1 {
+        margin: 20px 0 0;
+        color: #ffffff;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: clamp(1.9rem, 3vw + 1rem, 2.35rem);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        line-height: 1.12;
+      }
+
+      .subtitle {
+        max-width: 33ch;
+        margin: 10px 0 0;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 0.93rem;
+        line-height: 1.6;
+      }
+
+      .card-body {
+        padding: 28px 32px 30px;
+      }
+
+      .alert,
+      .notice {
+        margin: 0 0 18px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        font-size: 0.86rem;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
+      .alert {
+        border: 1px solid #f0c4c4;
+        background: #fef2f2;
+        color: #9b1c1c;
+      }
+
+      .notice {
+        border: 1px solid #c9dbfb;
+        background: #eef4ff;
+        color: #1e3a5f;
+      }
+
+      .field {
+        margin-bottom: 18px;
+      }
+
+      .field label {
+        display: block;
+        margin-bottom: 7px;
+        color: #142b4a;
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+
+      .label-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 7px;
+      }
+
+      .label-row label {
+        margin-bottom: 0;
+      }
+
+      .field input {
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 14px;
+        border: 1px solid #c3cedc;
+        border-radius: 12px;
+        background: #fbfcfe;
+        color: #142b4a;
+        font: inherit;
+        font-size: 0.95rem;
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease,
+          background-color 0.15s ease;
+      }
+
+      .field input::placeholder {
+        color: #5c6a7e;
+        opacity: 1;
+      }
+
+      .field input:hover {
+        border-color: #9fb0c6;
+      }
+
+      .field input:focus-visible {
+        border-color: #2563eb;
+        outline: 2px solid #2563eb;
+        outline-offset: 1px;
+        background: #ffffff;
+      }
+
+      .field input[aria-invalid='true'] {
+        border-color: #b42318;
+        background: #fffafa;
+      }
+
+      .toggle {
+        flex: none;
+        min-height: 32px;
+        margin: -6px -8px -6px 0;
+        padding: 5px 8px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #1d4ed8;
+        font: inherit;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background-color 0.15s ease,
+          color 0.15s ease;
+      }
+
+      .toggle:hover {
+        background: #eef3fd;
+        color: #142b4a;
+      }
+
+      .toggle:focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+
+      .toggle:disabled {
+        cursor: default;
+        opacity: 0.55;
+      }
+
+      .submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 48px;
+        margin-top: 4px;
+        padding: 12px 18px;
+        border: 1px solid #0f2239;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #1c3d66 0%, #142b4a 100%);
+        color: #ffffff;
+        font: inherit;
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        box-shadow: 0 14px 28px -16px rgba(20, 43, 74, 0.75);
+        transition:
+          transform 0.12s ease,
+          box-shadow 0.15s ease,
+          filter 0.15s ease;
+      }
+
+      .submit:hover:not(:disabled) {
+        filter: brightness(1.12);
+      }
+
+      .submit:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+
+      .submit:focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: 2px;
+      }
+
+      .submit:disabled {
+        cursor: progress;
+        opacity: 0.86;
+        box-shadow: none;
+      }
+
+      .btn-spinner {
+        flex: none;
+        width: 17px;
+        height: 17px;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        border-top-color: #e4d2aa;
+        border-radius: 50%;
+        animation: admin-spin 0.85s linear infinite;
+      }
+
+      .note {
+        margin: 18px 0 0;
+        padding-top: 16px;
+        border-top: 1px solid #e6ebf2;
+        color: #556274;
+        font-size: 0.8rem;
+        line-height: 1.6;
+      }
+
+      .local-box {
+        margin-top: 18px;
+        padding: 14px 16px;
+        border: 1px dashed #c3cedc;
+        border-radius: 14px;
+        background: #f8fafc;
+      }
+
+      .local-title {
+        margin: 0;
+        color: #142b4a;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .local-text {
+        margin: 5px 0 4px;
+        color: #556274;
+        font-size: 0.8rem;
+        line-height: 1.55;
+      }
+
+      .local-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 4px 0;
+        color: #1d4ed8;
+        font-size: 0.86rem;
+        font-weight: 600;
+        text-underline-offset: 3px;
+      }
+
+      .local-link:hover {
+        color: #142b4a;
+      }
+
+      .local-link:focus-visible {
+        border-radius: 4px;
+        outline: 2px solid #2563eb;
+        outline-offset: 3px;
+      }
+
+      .back {
+        margin: 2px 0 0;
+        font-size: 0.86rem;
+        text-align: center;
+      }
+
+      .back a {
+        display: inline-block;
+        padding: 8px 10px;
+        border-radius: 8px;
+        color: #1d4ed8;
+        font-weight: 500;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .back a:hover {
+        color: #142b4a;
+      }
+
+      .back a:focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+
+      /* Gate overlay shown while the dashboard script loads. */
       #cms-boot {
         position: fixed;
         inset: 0;
-        z-index: 10;
+        z-index: 2000;
         display: grid;
         place-items: center;
         padding: 24px;
         background:
-          radial-gradient(circle at 85% 15%, rgba(197, 161, 90, 0.16), transparent 42%),
+          radial-gradient(circle at 85% 15%, rgba(197, 161, 90, 0.18), transparent 42%),
+          radial-gradient(circle at 10% 85%, rgba(37, 99, 235, 0.08), transparent 40%),
           #f5f7fa;
         text-align: center;
       }
 
       .boot-card {
         width: 100%;
-        max-width: 24rem;
+        max-width: 26rem;
         padding: 36px 28px 32px;
         border: 1px solid #dce3ec;
+        border-top: 3px solid #c5a15a;
         border-radius: 24px;
         background: #ffffff;
-        box-shadow: 0 24px 60px -28px rgba(20, 43, 74, 0.35);
+        box-shadow: 0 28px 70px -32px rgba(20, 43, 74, 0.45);
       }
 
       .boot-mark {
-        display: grid;
-        place-items: center;
         width: 56px;
         height: 56px;
         margin: 0 auto;
-        border-radius: 16px;
+        border-color: transparent;
         background: #142b4a;
         color: #e4d2aa;
-        font-family: Georgia, 'Times New Roman', serif;
         font-size: 1.15rem;
-        font-weight: 700;
-        letter-spacing: 0.04em;
         box-shadow: inset 0 0 0 1px rgba(197, 161, 90, 0.45);
       }
 
@@ -77,17 +448,14 @@
         border: 2.5px solid #dce3ec;
         border-top-color: #c5a15a;
         border-radius: 50%;
-        animation: boot-spin 0.85s linear infinite;
-      }
-
-      .boot-error .boot-spinner {
-        display: none;
+        animation: admin-spin 0.85s linear infinite;
       }
 
       .boot-title {
         margin: 0;
+        color: #142b4a;
         font-family: Georgia, 'Times New Roman', serif;
-        font-size: 1.35rem;
+        font-size: 1.4rem;
         font-weight: 700;
         line-height: 1.3;
       }
@@ -95,100 +463,870 @@
       .boot-text {
         margin: 10px 0 0;
         color: #556274;
-        font-size: 0.875rem;
+        font-size: 0.88rem;
         line-height: 1.65;
+        overflow-wrap: anywhere;
       }
 
-      @keyframes boot-spin {
+      .boot-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        margin-top: 20px;
+        padding: 10px 20px;
+        border: 1px solid #142b4a;
+        border-radius: 12px;
+        background: #142b4a;
+        color: #ffffff;
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .boot-action:hover {
+        filter: brightness(1.15);
+      }
+
+      .boot-action:focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: 2px;
+      }
+
+      .noscript-card {
+        max-width: 27rem;
+        margin: 48px auto;
+        padding: 24px;
+        border: 1px solid #dce3ec;
+        border-radius: 18px;
+        background: #ffffff;
+        color: #142b4a;
+        text-align: center;
+      }
+
+      @keyframes admin-spin {
         to {
           transform: rotate(360deg);
         }
       }
 
       @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .btn-spinner,
         .boot-spinner {
           animation-duration: 2.4s;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .shell {
+          padding: 28px 16px;
+        }
+
+        .card-head {
+          padding: 24px 22px 22px;
+        }
+
+        .card-body {
+          padding: 24px 22px 26px;
+        }
+
+        .card-head h1 {
+          margin-top: 16px;
         }
       }
     </style>
   </head>
   <body>
+    <!-- Sveltia CMS mounts here after a successful sign-in (or in local mode). -->
     <div id="nc-root"></div>
 
-    <!-- Shown until Sveltia CMS mounts, or if the CDN script cannot load. -->
-    <div id="cms-boot" role="status" aria-live="polite">
+    <!-- Branded email + password gate. Hidden until this script decides which view to show. -->
+    <div id="admin-login" class="view" hidden>
+      <main class="shell">
+        <section class="card" aria-labelledby="login-title">
+          <header class="card-head">
+            <div class="brand-row">
+              <div class="mark" aria-hidden="true">AP</div>
+              <p class="eyebrow">Academic Portfolio</p>
+            </div>
+            <h1 id="login-title">Content Manager</h1>
+            <p class="subtitle">
+              Sign in with the administrator email and password to edit the website.
+            </p>
+          </header>
+          <div class="card-body">
+            <div id="login-notice" class="notice" role="status" hidden></div>
+            <div id="login-error" class="alert" role="alert" hidden></div>
+            <form id="login-form" novalidate>
+              <div class="field">
+                <label for="admin-email">Email address</label>
+                <input
+                  id="admin-email"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="username"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  placeholder="name@university.edu"
+                  maxlength="254"
+                  required
+                  aria-describedby="login-error"
+                />
+              </div>
+              <div class="field">
+                <div class="label-row">
+                  <label for="admin-password">Password</label>
+                  <button
+                    id="toggle-password"
+                    class="toggle"
+                    type="button"
+                    aria-pressed="false"
+                    aria-controls="admin-password"
+                    aria-label="Show password"
+                  >
+                    <span id="toggle-password-label">Show</span>
+                  </button>
+                </div>
+                <input
+                  id="admin-password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  maxlength="256"
+                  required
+                  aria-describedby="login-error"
+                />
+              </div>
+              <button id="login-submit" class="submit" type="submit" aria-busy="false">
+                <span id="login-spinner" class="btn-spinner" aria-hidden="true" hidden></span>
+                <span id="login-submit-label">Sign in</span>
+              </button>
+            </form>
+            <p class="note">
+              Authorised editors only. Saving commits content to GitHub, and the live site updates
+              after a short rebuild.
+            </p>
+            <div id="local-mode-box" class="local-box" hidden>
+              <p class="local-title">Local development</p>
+              <p class="local-text">
+                Running the site on this computer? You can edit repository files without signing
+                in.
+              </p>
+              <a id="local-mode-link" class="local-link" href="/admin/?local=1"
+                >Continue in local repository mode</a
+              >
+            </div>
+          </div>
+        </section>
+        <p class="back"><a href="/">&larr; Back to the portfolio</a></p>
+      </main>
+    </div>
+
+    <!-- Shown until Sveltia CMS mounts, or with a reset button if it cannot load. -->
+    <div id="cms-boot" role="status" aria-live="polite" hidden>
       <div class="boot-card">
         <div class="boot-mark" aria-hidden="true">AP</div>
-        <div class="boot-spinner" aria-hidden="true"></div>
-        <h1 class="boot-title">Content Manager</h1>
-        <p id="cms-boot-text" class="boot-text">Loading the academic portfolio dashboard…</p>
+        <div id="boot-spinner" class="boot-spinner" aria-hidden="true"></div>
+        <p id="boot-title" class="boot-title">Opening the dashboard</p>
+        <p id="boot-text" class="boot-text">Loading the content manager…</p>
+        <button id="boot-action" class="boot-action" type="button" hidden>
+          Return to sign in
+        </button>
       </div>
     </div>
 
     <noscript>
-      <p style="padding: 24px; text-align: center">
-        JavaScript is required to use the content manager. Enable JavaScript and reload this page.
-      </p>
+      <div class="noscript-card">
+        <p>
+          <strong>JavaScript is required</strong> to sign in and use the content manager. Enable
+          JavaScript and reload this page.
+        </p>
+      </div>
     </noscript>
 
     <script>
-      // Defer automatic initialization until after we supply the backend URL.
-      window.CMS_MANUAL_INIT = true
-    </script>
-
-    <!-- Sveltia CMS 5.10.0 (pinned). Loaded from a CDN so no build step is needed. -->
-    <script
-      src="https://unpkg.com/@sveltia/cms@5.10.0/dist/sveltia-cms.js"
-      onerror="window.__cmsBootError && window.__cmsBootError()"
-    ></script>
-
-    <script>
       ;(function () {
-        var boot = document.getElementById('cms-boot')
-        var bootText = document.getElementById('cms-boot-text')
+        'use strict'
 
-        function showError(message) {
-          if (!boot) return
-          boot.classList.add('boot-error')
-          boot.setAttribute('role', 'alert')
-          if (bootText) bootText.textContent = message
+        // Sveltia CMS 5.10.0 is loaded from a pinned CDN URL only after sign-in (or
+        // in local mode). Manual init stops it from mounting before we are ready.
+        window.CMS_MANUAL_INIT = true
+
+        var USER_KEY = 'sveltia-cms.user'
+        var LEGACY_USER_KEYS = ['decap-cms-user', 'netlify-cms-user']
+        var LOCAL_MODE_KEY = 'ap-admin-local-mode'
+        var NOTICE_KEY = 'ap-admin-login-notice'
+        var SVELTIA_SRC = 'https://unpkg.com/@sveltia/cms@5.10.0/dist/sveltia-cms.js'
+        var WATCH_INTERVAL_MS = 700
+        // Sveltia can flash its sign-in buttons for a moment while restoring a
+        // cached session, so a sign-in screen must persist across two checks.
+        var SIGN_IN_CONFIRM_TICKS = 2
+        // Fallback for localized UIs where the sign-in buttons may not be
+        // recognised: give up if the seeded token never turns into a profile.
+        var SEED_ONLY_TIMEOUT_MS = 20000
+        var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+        var MAX_EMAIL_LENGTH = 254
+        var MAX_PASSWORD_LENGTH = 256
+
+        var MESSAGES = {
+          invalidCredentials:
+            'That email or password is not correct. Check both and try again.',
+          rateLimitedPrefix: 'Too many failed sign-in attempts.',
+          rateLimitedWait:
+            'Too many failed sign-in attempts. Wait a few minutes and try again.',
+          network:
+            'Could not reach the sign-in service. Check your connection and try again.',
+          notConfigured:
+            'Admin sign-in is not configured on the server yet. Add ADMIN_EMAIL, ADMIN_PASSWORD_HASH, and GITHUB_CMS_TOKEN to the environment, then try again.',
+          tokenInvalid:
+            'The GitHub token saved on the server was rejected. Replace GITHUB_CMS_TOKEN with a valid fine-grained token for this repository, then try again.',
+          tokenCheckFailed:
+            'GitHub could not be reached to verify the server token. Wait a moment and try again.',
+          forbiddenOrigin:
+            'The sign-in request was blocked because it did not come from this site. Reload /admin/ and try again.',
+          badRequest: 'The sign-in request could not be read. Reload the page and try again.',
+          notFound:
+            'The sign-in service is not available here. Open /admin/ on the deployed Vercel site, or use the local dev server (npm run dev).',
+          unexpected:
+            'Sign-in failed because the server returned an unexpected response. Try again in a moment.',
+          serverError:
+            'The sign-in service hit an unexpected error. Try again in a moment.',
+          storage:
+            'Your browser blocked local storage, so the dashboard cannot keep you signed in. Allow site data for this page and try again.',
+          incomplete:
+            'The dashboard did not finish signing in. Check your connection and try again.',
+          signInFailed: 'The dashboard could not finish signing in. Please try again.',
+          sessionExpired:
+            'Your saved dashboard session is no longer valid. Sign in again to continue.',
+          sessionEnded: 'Your dashboard session has ended. Sign in again to continue.',
         }
 
-        window.__cmsBootError = function () {
-          showError(
-            'The content manager script could not be loaded. Check your internet connection, then reload this page.',
+        var $ = function (id) {
+          return document.getElementById(id)
+        }
+
+        var loginView = $('admin-login')
+        var loginForm = $('login-form')
+        var emailInput = $('admin-email')
+        var passwordInput = $('admin-password')
+        var togglePassword = $('toggle-password')
+        var togglePasswordLabel = $('toggle-password-label')
+        var submitButton = $('login-submit')
+        var submitLabel = $('login-submit-label')
+        var submitSpinner = $('login-spinner')
+        var loginError = $('login-error')
+        var loginNotice = $('login-notice')
+        var localModeBox = $('local-mode-box')
+        var localModeLink = $('local-mode-link')
+        var bootOverlay = $('cms-boot')
+        var bootTitle = $('boot-title')
+        var bootText = $('boot-text')
+        var bootSpinner = $('boot-spinner')
+        var bootAction = $('boot-action')
+
+        // -------------------------------------------------------------------
+        // Storage helpers (storage can throw when blocked by browser privacy)
+        // -------------------------------------------------------------------
+
+        function storageGet(kind, key) {
+          try {
+            return window[kind].getItem(key)
+          } catch (error) {
+            return null
+          }
+        }
+
+        function storageSet(kind, key, value) {
+          try {
+            window[kind].setItem(key, value)
+            return true
+          } catch (error) {
+            return false
+          }
+        }
+
+        function storageRemove(kind, key) {
+          try {
+            window[kind].removeItem(key)
+          } catch (error) {
+            // Ignore unavailable storage.
+          }
+        }
+
+        function isLocalHost() {
+          var host = window.location.hostname
+          return host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '::1'
+        }
+
+        function readCachedUser() {
+          var raw = storageGet('localStorage', USER_KEY)
+          if (!raw) return null
+          try {
+            var value = JSON.parse(raw)
+            return value && typeof value === 'object' && !Array.isArray(value) ? value : null
+          } catch (error) {
+            return null
+          }
+        }
+
+        function isUsableUser(user) {
+          return (
+            !!user &&
+            user.backendName === 'github' &&
+            typeof user.token === 'string' &&
+            user.token.length > 0 &&
+            !user.role
           )
         }
 
-        async function start() {
-          if (!window.CMS || typeof window.CMS.init !== 'function') {
-            window.__cmsBootError()
-            return
-          }
+        // The seed is the minimal cache Sveltia needs to sign in automatically
+        // with a token. A real profile written by Sveltia also has id/login.
+        function isSeedLikeUser(user) {
+          return isUsableUser(user) && !user.id && !user.login
+        }
 
+        function seedUserCache(token) {
           try {
-            await window.CMS.init({
-              config: {
-                backend: {
-                  // Vercel Functions: /api/auth (OAuth start + token refresh) and
-                  // /api/callback (OAuth redirect). Built from the current origin
-                  // so every deployment and preview URL works without config edits.
-                  base_url: window.location.origin + '/api',
-                  auth_endpoint: 'auth',
-                },
-              },
-            })
-
-            if (boot) boot.remove()
-          } catch (error) {
-            showError(
-              'The content manager could not start. Reload the page to try again.' +
-                (error && error.message ? ' (' + error.message + ')' : ''),
+            for (var i = 0; i < LEGACY_USER_KEYS.length; i += 1) {
+              window.localStorage.removeItem(LEGACY_USER_KEYS[i])
+            }
+            window.localStorage.setItem(
+              USER_KEY,
+              JSON.stringify({ backendName: 'github', token: token }),
             )
+            return true
+          } catch (error) {
+            return false
           }
         }
 
-        start()
+        function clearStoredSession() {
+          storageRemove('localStorage', USER_KEY)
+          for (var i = 0; i < LEGACY_USER_KEYS.length; i += 1) {
+            storageRemove('localStorage', LEGACY_USER_KEYS[i])
+          }
+          storageRemove('sessionStorage', LOCAL_MODE_KEY)
+        }
+
+        // -------------------------------------------------------------------
+        // Login form
+        // -------------------------------------------------------------------
+
+        function clearAlerts() {
+          loginError.hidden = true
+          loginError.textContent = ''
+          loginNotice.hidden = true
+          loginNotice.textContent = ''
+        }
+
+        function showError(message) {
+          loginNotice.hidden = true
+          loginNotice.textContent = ''
+          loginError.textContent = message
+          loginError.hidden = false
+        }
+
+        function showNotice(message) {
+          if (!message) return
+          loginNotice.textContent = message
+          loginNotice.hidden = false
+        }
+
+        function markInvalid(input, message) {
+          input.setAttribute('aria-invalid', 'true')
+          showError(message)
+          input.focus()
+        }
+
+        function setPasswordVisible(visible) {
+          passwordInput.type = visible ? 'text' : 'password'
+          togglePassword.setAttribute('aria-pressed', visible ? 'true' : 'false')
+          togglePassword.setAttribute('aria-label', visible ? 'Hide password' : 'Show password')
+          togglePasswordLabel.textContent = visible ? 'Hide' : 'Show'
+        }
+
+        function setBusy(busy) {
+          submitButton.disabled = busy
+          submitButton.setAttribute('aria-busy', busy ? 'true' : 'false')
+          submitLabel.textContent = busy ? 'Signing in…' : 'Sign in'
+          submitSpinner.hidden = !busy
+          emailInput.readOnly = busy
+          passwordInput.readOnly = busy
+          togglePassword.disabled = busy
+        }
+
+        function rateLimitMessage(retryAfterSeconds) {
+          if (Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 0) {
+            var seconds = Math.ceil(retryAfterSeconds)
+            if (seconds < 60) {
+              return (
+                MESSAGES.rateLimitedPrefix +
+                ' Try again in ' +
+                seconds +
+                ' second' +
+                (seconds === 1 ? '' : 's') +
+                '.'
+              )
+            }
+            var minutes = Math.ceil(seconds / 60)
+            return (
+              MESSAGES.rateLimitedPrefix +
+              ' Try again in about ' +
+              minutes +
+              ' minute' +
+              (minutes === 1 ? '' : 's') +
+              '.'
+            )
+          }
+          return MESSAGES.rateLimitedWait
+        }
+
+        function requestLogin(email, password) {
+          return fetch('/api/login', {
+            method: 'POST',
+            credentials: 'same-origin',
+            cache: 'no-store',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ email: email, password: password }),
+          }).then(
+            function (response) {
+              return response
+                .json()
+                .catch(function () {
+                  return null
+                })
+                .then(function (data) {
+                  if (response.ok) {
+                    if (data && typeof data.token === 'string' && data.token.length > 0) {
+                      return { ok: true, token: data.token }
+                    }
+                    return { ok: false, message: MESSAGES.unexpected }
+                  }
+
+                  var code = data && typeof data.error === 'string' ? data.error : ''
+
+                  if (response.status === 429 || code === 'too_many_attempts') {
+                    var retryAfter = Number(response.headers.get('Retry-After'))
+                    return { ok: false, message: rateLimitMessage(retryAfter) }
+                  }
+
+                  switch (code) {
+                    case 'invalid_credentials':
+                      return { ok: false, message: MESSAGES.invalidCredentials }
+                    case 'not_configured':
+                      return { ok: false, message: MESSAGES.notConfigured }
+                    case 'token_invalid':
+                      return { ok: false, message: MESSAGES.tokenInvalid }
+                    case 'token_check_failed':
+                      return { ok: false, message: MESSAGES.tokenCheckFailed }
+                    case 'forbidden_origin':
+                      return { ok: false, message: MESSAGES.forbiddenOrigin }
+                    case 'invalid_request':
+                    case 'unsupported_media_type':
+                    case 'method_not_allowed':
+                      return { ok: false, message: MESSAGES.badRequest }
+                    default:
+                      break
+                  }
+
+                  if (response.status === 401) {
+                    return { ok: false, message: MESSAGES.invalidCredentials }
+                  }
+                  if (response.status === 404) {
+                    return { ok: false, message: MESSAGES.notFound }
+                  }
+                  if (response.status >= 500) {
+                    return { ok: false, message: MESSAGES.serverError }
+                  }
+                  return { ok: false, message: MESSAGES.badRequest }
+                })
+            },
+            function () {
+              return { ok: false, message: MESSAGES.network }
+            },
+          )
+        }
+
+        togglePassword.addEventListener('click', function () {
+          setPasswordVisible(passwordInput.type === 'password')
+        })
+
+        ;[emailInput, passwordInput].forEach(function (input) {
+          input.addEventListener('input', function () {
+            input.removeAttribute('aria-invalid')
+            if (!loginError.hidden) {
+              loginError.hidden = true
+              loginError.textContent = ''
+            }
+          })
+        })
+
+        loginForm.addEventListener('submit', function (event) {
+          event.preventDefault()
+
+          if (submitButton.disabled) return
+
+          clearAlerts()
+          emailInput.removeAttribute('aria-invalid')
+          passwordInput.removeAttribute('aria-invalid')
+
+          var email = emailInput.value.trim()
+          var password = passwordInput.value
+
+          if (!email) {
+            markInvalid(emailInput, 'Enter your email address.')
+            return
+          }
+          if (email.length > MAX_EMAIL_LENGTH || !EMAIL_PATTERN.test(email)) {
+            markInvalid(emailInput, 'Enter a valid email address, such as name@university.edu.')
+            return
+          }
+          if (!password) {
+            markInvalid(passwordInput, 'Enter your password.')
+            return
+          }
+          if (password.length > MAX_PASSWORD_LENGTH) {
+            markInvalid(passwordInput, 'That password is too long. Check for extra text and try again.')
+            return
+          }
+
+          setBusy(true)
+
+          requestLogin(email, password).then(function (result) {
+            if (!result.ok) {
+              setBusy(false)
+              showError(result.message)
+              submitButton.focus()
+              return
+            }
+
+            if (!seedUserCache(result.token)) {
+              setBusy(false)
+              showError(MESSAGES.storage)
+              submitButton.focus()
+              return
+            }
+
+            passwordInput.value = ''
+            setPasswordVisible(false)
+            setBusy(false)
+            startBoot({ mode: 'session', seeded: true })
+          }).catch(function () {
+            setBusy(false)
+            showError(MESSAGES.serverError)
+            submitButton.focus()
+          })
+        })
+
+        // -------------------------------------------------------------------
+        // Dashboard boot + session watcher
+        // -------------------------------------------------------------------
+
+        var activeBoot = null
+        var sveltiaPromise = null
+
+        function loadSveltia() {
+          if (window.CMS && typeof window.CMS.init === 'function') {
+            return Promise.resolve(window.CMS)
+          }
+          if (sveltiaPromise) return sveltiaPromise
+
+          sveltiaPromise = new Promise(function (resolve, reject) {
+            var script = document.createElement('script')
+            script.src = SVELTIA_SRC
+            script.async = true
+            script.setAttribute('data-sveltia-cms', '5.10.0')
+            script.addEventListener('load', function () {
+              if (window.CMS && typeof window.CMS.init === 'function') {
+                resolve(window.CMS)
+              } else {
+                sveltiaPromise = null
+                script.remove()
+                reject(
+                  new Error(
+                    'The content manager loaded but did not start correctly. Please try again.',
+                  ),
+                )
+              }
+            })
+            script.addEventListener('error', function () {
+              sveltiaPromise = null
+              script.remove()
+              reject(
+                new Error(
+                  'The content manager script could not be loaded from unpkg.com. Check your internet connection or content blocker, then try again.',
+                ),
+              )
+            })
+            document.head.appendChild(script)
+          })
+
+          return sveltiaPromise
+        }
+
+        function showBootOverlay(mode) {
+          bootOverlay.classList.remove('boot-error')
+          bootOverlay.setAttribute('role', 'status')
+          bootOverlay.setAttribute('aria-live', 'polite')
+          bootOverlay.hidden = false
+          bootSpinner.hidden = false
+          bootAction.hidden = true
+          if (mode === 'local') {
+            bootTitle.textContent = 'Opening local repository mode'
+            bootText.textContent =
+              'Loading the content manager so you can choose “Work with Local Repository”.'
+          } else {
+            bootTitle.textContent = 'Opening the dashboard'
+            bootText.textContent = 'Loading the content manager and your content…'
+          }
+        }
+
+        function showBootError(message) {
+          bootOverlay.classList.add('boot-error')
+          bootOverlay.setAttribute('role', 'alert')
+          bootOverlay.setAttribute('aria-live', 'assertive')
+          bootOverlay.hidden = false
+          bootSpinner.hidden = true
+          bootTitle.textContent = 'The dashboard could not start'
+          bootText.textContent = message
+          bootAction.hidden = false
+          bootAction.focus()
+        }
+
+        function getBootActionTarget() {
+          return window.location.pathname + '?login'
+        }
+
+        bootAction.addEventListener('click', function () {
+          window.location.replace(getBootActionTarget())
+        })
+
+        function stopActiveBoot() {
+          if (activeBoot && activeBoot.timer) {
+            window.clearInterval(activeBoot.timer)
+          }
+          activeBoot = null
+        }
+
+        function returnToLogin(notice, boot) {
+          if (activeBoot !== boot) return
+          stopActiveBoot()
+          if (notice) {
+            storageSet('sessionStorage', NOTICE_KEY, notice)
+          } else {
+            storageRemove('sessionStorage', NOTICE_KEY)
+          }
+          window.location.replace(getBootActionTarget())
+        }
+
+        function hasSveltiaSignInForm() {
+          var root = document.getElementById('nc-root')
+          if (!root) return false
+
+          // Sveltia 5.10 renders its entrance page as `.container > .inner`
+          // holding the app logo, an `<h1>` and a `.buttons` group with the
+          // sign-in buttons. Dashboard toolbars also put `.buttons` inside an
+          // `.inner` element, so require the logo and heading as well. This
+          // structure works in any UI language.
+          var groups = root.querySelectorAll('.buttons')
+          for (var i = 0; i < groups.length; i += 1) {
+            var group = groups[i]
+            var inner = group.parentElement
+            if (!inner || !inner.classList.contains('inner')) continue
+            if (!inner.querySelector(':scope > img.logo') || !inner.querySelector(':scope > h1')) {
+              continue
+            }
+            if (group.querySelector(':scope > button.button')) return true
+          }
+
+          // Text fallback in case Sveltia's markup changes.
+          var buttons = root.querySelectorAll('button')
+          for (var j = 0; j < buttons.length; j += 1) {
+            var label = (buttons[j].textContent || '').replace(/\s+/g, ' ').trim()
+            if (/^sign in using access token\b/i.test(label)) return true
+          }
+
+          return false
+        }
+
+        function watchBoot(boot) {
+          if (activeBoot !== boot) return
+
+          var cached = readCachedUser()
+
+          if (!isUsableUser(cached)) {
+            // Sveltia cleared the cache (sign-out, expired token, rejected token).
+            var notice
+            if (boot.sawComplete) {
+              notice = MESSAGES.sessionEnded
+            } else if (boot.seeded) {
+              notice = MESSAGES.signInFailed
+            } else {
+              notice = MESSAGES.sessionExpired
+            }
+            returnToLogin(notice, boot)
+            return
+          }
+
+          var seedLike = isSeedLikeUser(cached)
+
+          if (!seedLike) {
+            boot.sawComplete = true
+            boot.seedDeadline = null
+          } else {
+            if (boot.initResolved && boot.seedDeadline === null) {
+              boot.seedDeadline = Date.now() + SEED_ONLY_TIMEOUT_MS
+            }
+            if (boot.seedDeadline !== null && Date.now() > boot.seedDeadline) {
+              returnToLogin(MESSAGES.incomplete, boot)
+              return
+            }
+          }
+
+          if (hasSveltiaSignInForm()) {
+            boot.signInTicks += 1
+            if (boot.signInTicks >= SIGN_IN_CONFIRM_TICKS) {
+              returnToLogin(
+                boot.seeded ? MESSAGES.signInFailed : MESSAGES.sessionExpired,
+                boot,
+              )
+            }
+          } else {
+            boot.signInTicks = 0
+          }
+        }
+
+        function startBoot(options) {
+          stopActiveBoot()
+
+          var boot = {
+            mode: options.mode,
+            seeded: options.seeded === true,
+            initResolved: false,
+            seedDeadline: null,
+            sawComplete: false,
+            signInTicks: 0,
+            timer: null,
+          }
+
+          activeBoot = boot
+
+          loginView.hidden = true
+          showBootOverlay(boot.mode)
+
+          if (boot.mode !== 'local') {
+            boot.timer = window.setInterval(function () {
+              watchBoot(boot)
+            }, WATCH_INTERVAL_MS)
+          }
+
+          loadSveltia()
+            .then(function (CMS) {
+              if (activeBoot !== boot) return null
+              return CMS.init().then(function () {
+                if (activeBoot !== boot) return
+                boot.initResolved = true
+                bootOverlay.hidden = true
+              })
+            })
+            .catch(function (error) {
+              if (activeBoot !== boot) return
+              stopActiveBoot()
+              var detail =
+                error && typeof error.message === 'string' && error.message
+                  ? error.message
+                  : 'The dashboard could not start. Return to sign in and try again.'
+              showBootError(detail)
+            })
+        }
+
+        // -------------------------------------------------------------------
+        // Startup
+        // -------------------------------------------------------------------
+
+        function showLoginView() {
+          bootOverlay.hidden = true
+          loginView.hidden = false
+
+          var notice = storageGet('sessionStorage', NOTICE_KEY)
+          if (notice) {
+            storageRemove('sessionStorage', NOTICE_KEY)
+            showNotice(notice)
+          }
+        }
+
+        function readStartupFlags() {
+          var url = new URL(window.location.href)
+          var forceLogin = url.searchParams.has('login')
+          var localRequested = url.searchParams.get('local') === '1'
+
+          if (url.searchParams.has('login') || url.searchParams.has('local')) {
+            url.searchParams.delete('login')
+            url.searchParams.delete('local')
+            var search = url.searchParams.toString()
+            var next = url.pathname + (search ? '?' + search : '') + url.hash
+            try {
+              window.history.replaceState(null, '', next)
+            } catch (error) {
+              // Keep the current URL if the history API is unavailable.
+            }
+          }
+
+          return { forceLogin: forceLogin, localRequested: localRequested }
+        }
+
+        localModeLink.addEventListener('click', function (event) {
+          if (!isLocalHost()) return
+          event.preventDefault()
+          if (!storageSet('sessionStorage', LOCAL_MODE_KEY, '1')) {
+            showError(
+              'Your browser blocked session storage, so local repository mode cannot start from this page.',
+            )
+            return
+          }
+          startBoot({ mode: 'local' })
+        })
+
+        function initialize() {
+          var flags = readStartupFlags()
+
+          if (flags.forceLogin) {
+            clearStoredSession()
+            showLoginView()
+            return
+          }
+
+          var local = isLocalHost()
+          localModeBox.hidden = !local
+
+          if (local && flags.localRequested) {
+            storageSet('sessionStorage', LOCAL_MODE_KEY, '1')
+          }
+
+          if (local && storageGet('sessionStorage', LOCAL_MODE_KEY) === '1') {
+            startBoot({ mode: 'local' })
+            return
+          }
+
+          var cached = readCachedUser()
+          if (isUsableUser(cached)) {
+            startBoot({ mode: 'session', seeded: isSeedLikeUser(cached) })
+            return
+          }
+
+          showLoginView()
+        }
+
+        initialize()
       })()
     </script>
   </body>

@@ -1,26 +1,29 @@
 # ============================================================================
 # Sveltia CMS configuration — academic portfolio
 # ----------------------------------------------------------------------------
-# • Admin panel: /admin/ (public/admin/index.html loads Sveltia CMS 5.10.0)
+# • Admin panel: /admin/ (public/admin/index.html) — branded email + password
+#   login, then Sveltia CMS 5.10.0 (pinned CDN script) is loaded.
 # • Content: JSON files in /content — media uploads go to /public/uploads
-# • Backend: GitHub (repo below). public/admin/index.html injects the backend
-#   `base_url` (https://<your-domain>/api) at runtime, so OAuth works on any
-#   Vercel deployment or preview URL without editing this file.
-# • Setup steps (GitHub OAuth App + Vercel environment variables) are in
-#   README.md → "CMS setup".
+# • Backend: GitHub (repo below). The login page posts the email and password
+#   to /api/login (Vercel Function); on success that endpoint returns the
+#   repository-scoped fine-grained token held in GITHUB_CMS_TOKEN, and the page
+#   seeds Sveltia's cached user with it. No GitHub developer application,
+#   client secret, or redirect endpoint is needed here.
+# • Setup steps (GitHub PAT + Vercel environment variables) are in README.md
+#   → "CMS Setup (email + password login + Vercel)".
 # ============================================================================
 
 backend:
   name: github
   repo: bigphysiology-coder/simple-website
   branch: main
-  # Vercel Functions live under /api: /api/auth (start + token refresh) and
-  # /api/callback (OAuth redirect). `base_url` is provided at runtime by
-  # public/admin/index.html.
-  auth_endpoint: auth
-  # Public repository → least-privilege token scope. Sveltia requests
-  # "public_repo,user". Switch to `repo` only if the repository becomes private.
-  auth_scope: public_repo
+  # Normal sign-in happens on the branded /admin/ login page, which hands
+  # Sveltia a token through its cached user. Limiting Sveltia's own fallback
+  # screen to the token method hides its GitHub sign-in button; the only
+  # Sveltia sign-in option you should normally see is local repository mode on
+  # localhost.
+  auth_methods:
+    - token
   commit_messages:
     create: 'Create {{collection}} “{{slug}}”'
     update: 'Update {{collection}} “{{slug}}”'
